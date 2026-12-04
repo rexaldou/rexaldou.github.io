@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAIRO VEX — DJ &amp; Music Producer | Official EPK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0f1014;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f6;
+      --muted: #8b8d98;
+      --accent: #e11d48;
+      --glow: rgba(225, 29, 72, 0.25);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(7,7,9,0.8); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav { height: 68px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: 0.14em; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav a.back { font-size: 0.8rem; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+    .nav a.back:hover { color: var(--text); border-color: var(--text); }
+    .hero { padding: 84px 0; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
+    .pill { display: inline-block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 0.96; text-transform: uppercase; margin-bottom: 18px; }
+    h1 span { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.45); }
+    .desc { color: var(--muted); max-width: 460px; margin-bottom: 28px; font-weight: 300; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 13px 24px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; border: 1px solid var(--border); color: var(--text); transition: 0.2s; }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: transparent; }
+    .btn.primary:hover { background: var(--accent); color: #fff; box-shadow: 0 8px 26px var(--glow); }
+    .vinyl-card { aspect-ratio: 4/5; border-radius: 20px; border: 1px solid var(--border); background: radial-gradient(circle at 65% 28%, rgba(225,29,72,0.42), transparent 60%), #111218; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; position: relative; overflow: hidden; }
+    .disc { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 72%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: repeating-radial-gradient(circle, rgba(255,255,255,0.03) 0 1px, transparent 1px 8px); display: flex; align-items: center; justify-content: center; }
+    .disc::after { content: ""; width: 32%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #e11d48, #6b0b20); box-shadow: 0 0 30px var(--glow); }
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    h2 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 28px; }
+    .tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .track { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .track h3 { font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: 4px; }
+    .track p { font-size: 0.8rem; color: var(--muted); }
+    .play { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--text); color: var(--bg); cursor: pointer; font-weight: 700; }
+    .track.active .play { background: var(--accent); color: #fff; }
+    .booking { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+    @media (max-width: 820px) { .hero, .tracks { grid-template-columns: 1fr; } .vinyl-card { max-width: 340px; margin: 0 auto; width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span class="dot"></span>KAIRO VEX</a>
+      <a href="../../index.html" class="back">&larr; Back to Rexdhiya Portfolio</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <span class="pill">Official Electronic Press Kit</span>
+        <h1>Kairo<br><span>Vex</span></h1>
+        <p class="desc">Nocturnal electronic producer &amp; club DJ crafting hypnotic basslines, atmospheric breaks, and late-night dancefloor tension.</p>
+        <div class="btns">
+          <a href="#releases" class="btn primary">Listen Releases</a>
+          <a href="#contact" class="btn">Booking Inquiry</a>
+        </div>
+      </div>
+      <div class="vinyl-card">
+        <div class="disc"></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);z-index:2;"><span>EPK // 01</span><span>PRESS KIT</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;z-index:2;"><div><strong>KAIRO VEX</strong><div style="font-size:0.75rem;color:var(--muted);">DJ / PRODUCER</div></div><span style="font-size:0.75rem;">2026</span></div>
+      </div>
+    </div>
+
+    <section id="releases">
+      <h2>Selected Releases</h2>
+      <div class="tracks">
+        <div class="track"><div><h3>Crimson Signal</h3><p>Original Mix • 126 BPM</p></div><button class="play" onclick="togglePlay(this)">▶</button></div>
+        <div class="track"><div><h3>Subzero Drift</h3><p>Club Edit • 124 BPM</p></div><button class="play" onclick="togglePlay(this)">▶</button></div>
+        <div class="track"><div><h3>Afterhours 09</h3><p>Live Warehouse Set</p></div><button class="play" onclick="togglePlay(this)">▶</button></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Management &amp; Booking</h2>
+      <div class="booking">
+        <div>
+          <div style="font-size:0.78rem;color:var(--muted);">Direct Booking Desk</div>
+          <strong id="djMail">booking@kairovex.demo</strong>
+        </div>
+        <button class="btn primary" onclick="navigator.clipboard.writeText('booking@kairovex.demo'); this.textContent='Copied!'">Copy Email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Designed &amp; Developed by Rexdhiya • Interactive EPK Concept Demo</footer>
+
+  <script>
+    function togglePlay(btn) {
+      const card = btn.parentElement;
+      const wasActive = card.classList.contains('active');
+      document.querySelectorAll('.track').forEach(t => { t.classList.remove('active'); t.querySelector('.play').textContent = '▶'; });
+      if (!wasActive) { card.classList.add('active'); btn.textContent = '❚❚'; }
+    }
+  </script>
+</body>
+</html>

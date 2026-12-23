@@ -127,7 +127,7 @@ h1 em,h2 em{font-weight:500;color:var(--coffee)}
 .footer-inner>span{font-size:11px;color:var(--muted)}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(19,19,17,.46);z-index:50;opacity:0;transition:opacity .25s}
 .drawer-backdrop.open{opacity:1}
-.cart-drawer{position:fixed;z-index:51;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:30px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s var(--ease);box-shadow:-15px 0 45px #1715121c}
+.cart-drawer{position:fixed;z-index:51;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:30px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s var(--ease);box-shadow:-15px 0 45px #1715121c}
 .cart-drawer.open{transform:translateX(0)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
 .drawer-head .eyebrow{margin-bottom:5px;font-size:11px}

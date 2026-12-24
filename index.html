@@ -580,7 +580,7 @@
                 <img id="samImg" src="assets/sam-home.png" alt="SAM Indonesia mosque portal home page preview" onerror="this.hidden=true; document.getElementById('previewFallback').hidden=false;" />
               </button>
               <span class="preview-fallback" id="previewFallback" hidden>Screenshot preview unavailable</span>
-              <iframe id="liveIframe" class="live-iframe" title="Interactive Website Preview"></iframe>
+              <iframe id="liveIframe" class="live-iframe" title="Interactive Website Preview" allow="fullscreen"></iframe>
               <span class="expand-pill" id="expandPill" data-i18n="expand_lbl">Expand ⤢</span>
             </div>
           </div>
@@ -855,7 +855,8 @@
     const websites = [
       {
         id: 'sam',
-        type: 'screens',
+        type: 'iframe',
+        url: 'demos/sam/index.html',
         badge: { en: 'Flagship Client Portal', id: 'Portal Flagship Klien' },
         title: { en: 'SAM Indonesia — Mosque Ecosystem Super-Portal', id: 'SAM Indonesia — Super-Portal Ekosistem Masjid' },
         prob:  { en: 'Their previous static website made it difficult for visitors to explore active events, mosque networks, and transparent donation tracking.', id: 'Website statis sebelumnya membuat pengunjung kesulitan memantau agenda kopdar, jejaring masjid, dan transparansi program donasi.' },
@@ -972,6 +973,15 @@
         document.getElementById('webActions').innerHTML = `
           <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="mini-btn gold">${lang === 'id' ? 'Buka Live Demo Penuh ↗' : 'Open Full Live Demo ↗'}</a>
         `;
+      }
+      if (w.id === 'sam') {
+        const tvLink = document.createElement('a');
+        tvLink.href = `${w.url}?view=tv`;
+        tvLink.target = '_blank';
+        tvLink.rel = 'noopener noreferrer';
+        tvLink.className = 'mini-btn';
+        tvLink.textContent = lang === 'id' ? 'Buka TV Mode ↗' : 'Open TV Mode ↗';
+        document.getElementById('webActions').append(tvLink);
       }
     }
 

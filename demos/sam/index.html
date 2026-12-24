@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ea531c">
+  <meta name="description" content="Silaturahim Antar Masjid (SAM) — Portal Digital & Aplikasi Kolaborasi Masjid Indonesia.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="SAM — Silaturahim Antar Masjid">
+  <meta property="og:title" content="SAM — Silaturahim Antar Masjid Indonesia">
+  <meta property="og:description" content="Masjid Makmur, Indonesia Maju. Super-Portal Web & Android untuk E-Fundraising, E-Commerce, E-Learning, Direktori DKM, Mode TV Masjid, serta Pustaka Al-Qur'an & Hadits.">
+  <meta property="og:image" content="Logo SAM Original.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAM — Silaturahim Antar Masjid Indonesia">
+  <meta name="twitter:description" content="Portal & Aplikasi Kolaborasi Masjid se-Indonesia: Jadwal Sholat, Mode TV Masjid, KPI Masjid, Al-Qur'an 114 Surat & Hadits.">
+  <meta name="twitter:image" content="Logo SAM Original.png">
+  <title>SAM — Silaturahim Antar Masjid Indonesia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="Logo SAM Original.png">
+  <link rel="apple-touch-icon" href="Logo SAM Original.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="splash-card">
+      <img src="Logo SAM Original.png" alt="SAM" class="splash-logo">
+      <div class="splash-bar"><span class="splash-bar-fill"></span></div>
+      <span class="splash-tagline">Masjid Makmur, Indonesia Maju</span>
+    </div>
+  </div>
+
+  <div id="offline-banner" class="offline-banner hidden" role="status" aria-live="polite">
+    <span class="offline-dot"></span>
+    <span>Mode Offline — Al-Qur'an, Hadits &amp; Tasbih tetap jalan</span>
+  </div>
+  <div id="bg-stage" aria-hidden="true">
+    <div class="bg-layer active" data-bg="home"></div>
+    <div class="bg-layer" data-bg="berita"></div>
+    <div class="bg-layer" data-bg="program"></div>
+    <div class="bg-layer" data-bg="fitur"></div>
+    <div class="bg-layer" data-bg="tentang"></div>
+    <div class="bg-layer" data-bg="pustaka"></div>
+  </div>
+
+  <div id="admin-bar" class="admin-bar hidden" role="region" aria-label="Panel Editor Admin">
+    <div class="admin-bar-inner">
+      <div class="admin-status">
+        <span class="pulse-dot"></span>
+        <span><strong>Mode Editor Aktif</strong> — Klik teks bergaris putus-putus untuk mengedit (termasuk teks TV Masjid)</span>
+      </div>
+      <div class="admin-actions">
+        <button type="button" id="btn-open-add-news" class="btn-admin-primary">+ Berita</button>
+        <button type="button" id="btn-open-add-program" class="btn-admin-primary">+ Program</button>
+        <button type="button" id="btn-export-json" class="btn-admin-ghost" title="Unduh Backup Data JSON">Export</button>
+        <button type="button" id="btn-import-json" class="btn-admin-ghost" title="Muat Backup Data JSON">Import</button>
+        <input type="file" id="admin-import-file" accept="application/json" class="hidden" aria-label="Import Data JSON">
+        <button type="button" id="btn-reset-demo" class="btn-admin-ghost">Reset</button>
+        <button type="button" id="btn-logout-admin" class="btn-admin-danger">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <header id="site-header" class="at-top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Silaturahim Antar Masjid">
+        <span class="brand-logo-wrap">
+          <img src="Logo SAM Original.png" alt="Logo SAM" class="brand-logo logo-light">
+          <img src="Logo SAM Putih.png" alt="Logo SAM" class="brand-logo logo-dark">
+          <span class="brand-fallback hidden"><strong>SAM</strong> Indonesia</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigasi Utama">
+        <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active" data-target="home">Home</a>
+        <a href="#berita" class="nav-link" data-target="berita">Info</a>
+        <a href="#program" class="nav-link" data-target="program">Program</a>
+        <a href="#fitur" class="nav-link" data-target="fitur">Fitur</a>
+        <a href="#masjid-hub" class="nav-link" data-target="masjid-hub">Web Masjid</a>
+        <a href="#tentang" class="nav-link" data-target="tentang">Tentang</a>
+        <a href="#pustaka" class="nav-link" data-target="pustaka">Pustaka</a>
+        <a href="#join-volunteer" class="nav-link" data-target="join-volunteer">Relawan</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="font-size-group" role="group" aria-label="Ukuran Teks">
+          <button type="button" id="btn-font-dec" class="btn-font-step" title="Perkecil Teks">A-</button>
+          <button type="button" id="btn-font-inc" class="btn-font-step" title="Perbesar Teks (Ramah DKM)">A+</button>
+        </div>
+        <button type="button" id="btn-tv-trigger" class="btn-icon-pill" title="Mode TV Masjid">TV</button>
+        <button type="button" id="btn-cart-trigger" class="btn-icon-pill" title="Keranjang E-Commerce">
+          Keranjang <span id="cart-count" class="badge-count">0</span>
+        </button>
+        <button type="button" id="btn-install-app" class="btn-icon-pill btn-install" title="Install Aplikasi Android">App</button>
+        <button type="button" id="btn-admin-login-trigger" class="btn-login portal-entry">Login</button>
+        <button type="button" id="btn-menu-toggle" class="btn-menu" aria-label="Buka Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section hero-section" data-section="home" data-header-theme="light">
+      <div class="container hero-inner">
+        <span class="hero-badge hero-reveal delay-1" data-editable="heroBadge">Silaturahim Antar Masjid • Indonesia</span>
+        <h1 class="hero-title hero-reveal delay-2" data-editable="heroTitle">Masjid Makmur,<br>Indonesia Maju.</h1>
+        <p class="hero-subtitle hero-reveal delay-3" data-editable="heroSubtitle">
+          Media silaturahim terbuka dan super-portal kolaborasi masjid se-Indonesia: E-Fundraising, E-Commerce, E-Learning, Direktori DKM, Mode TV Masjid, hingga Pustaka Al-Qur'an &amp; Hadits dalam satu aplikasi Web &amp; Android.
+        </p>
+
+        <div class="hero-cta hero-reveal delay-4">
+          <a href="#join-volunteer" class="btn btn-primary">Gabung jadi Relawan</a>
+          <a href="#program" class="btn btn-outline">Jelajahi Program</a>
+          <a href="#masjid-hub" class="btn btn-outline">Pratinjau Website Masjid</a>
+          <button type="button" id="btn-hero-tv" class="btn btn-soft">Buka Mode TV Masjid</button>
+        </div>
+
+        <div class="prayer-strip hero-reveal delay-5">
+          <div class="prayer-meta">
+            <div class="prayer-loc-row">
+              <label for="city-select" class="sr-only">Pilih Kota Jadwal Sholat</label>
+              <select id="city-select" class="city-select" aria-label="Pilih Kota Jadwal Sholat">
+                <option value="Tangerang Selatan|7|WIB">Tangerang Selatan • WIB</option>
+                <option value="Jakarta|7|WIB">DKI Jakarta • WIB</option>
+                <option value="Bandung|7|WIB">Bandung • WIB</option>
+                <option value="Semarang|7|WIB">Semarang • WIB</option>
+                <option value="Surakarta|7|WIB">Solo / Surakarta • WIB</option>
+                <option value="Yogyakarta|7|WIB">Yogyakarta • WIB</option>
+                <option value="Surabaya|7|WIB">Surabaya • WIB</option>
+                <option value="Medan|7|WIB">Medan • WIB</option>
+                <option value="Makassar|8|WITA">Makassar • WITA</option>
+                <option value="Balikpapan|8|WITA">Balikpapan • WITA</option>
+              </select>
+            </div>
+            <strong id="live-clock">--:--:--</strong>
+            <span id="next-prayer-countdown" class="prayer-next">Memuat jadwal sholat...</span>
+          </div>
+          <div id="prayer-times-grid" class="prayer-grid"></div>
+        </div>
+      </div>
+      <div class="scroll-cue hero-reveal delay-5" aria-hidden="true">
+        <span>Gulir ke bawah</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <section id="berita" class="section" data-section="berita" data-header-theme="light">
+      <div class="container">
+        <div id="impact-stats" class="impact-strip reveal" aria-label="Dampak Jejaring SAM">
+          <div class="impact-card">
+            <strong class="impact-num" data-count="125" data-suffix="+">0</strong>
+            <span>Masjid Jejaring</span>
+          </div>
+          <div class="impact-card">
+            <strong class="impact-num" data-count="48" data-suffix="+">0</strong>
+            <span>Program Kolaborasi</span>
+          </div>
+          <div class="impact-card">
+            <strong class="impact-num" data-count="18" data-suffix="">0</strong>
+            <span>Kota &amp; Kabupaten</span>
+          </div>
+          <div class="impact-card">
+            <strong class="impact-num" data-count="14500" data-suffix="+">0</strong>
+            <span>Jamaah Terbantu</span>
+          </div>
+        </div>
+
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Kabar, Kopdar &amp; Video Dakwah</span>
+            <h2 class="section-title" data-editable="beritaTitle">Info Terkini &amp; Galeri SAM</h2>
+          </div>
+          <div class="filter-pills" id="news-filters">
+            <button type="button" class="pill active" data-filter="Semua">Semua</button>
+            <button type="button" class="pill" data-filter="Kopdar">Kopdar</button>
+            <button type="button" class="pill" data-filter="Kolaborasi">Kolaborasi</button>
+            <button type="button" class="pill" data-filter="Sosial">Sosial</button>
+            <button type="button" class="pill" data-filter="Video">Galeri Video</button>
+          </div>
+        </div>
+
+        <div class="sam-carousel news-carousel" id="news-carousel">
+          <span id="news-carousel-status" class="sr-only" aria-live="polite"></span>
+          <button type="button" id="news-carousel-prev" class="sam-carousel-arrow" aria-label="Berita lebih baru" hidden><span aria-hidden="true">←</span></button>
+          <div class="sam-carousel-viewport"><div id="news-grid" class="card-grid reveal sam-carousel-track" aria-live="polite"></div></div>
+          <button type="button" id="news-carousel-next" class="sam-carousel-arrow" aria-label="Berita lebih lama" hidden><span aria-hidden="true">→</span></button>
+        </div>
+        <div id="video-grid" class="video-grid hidden reveal"></div>
+      </div>
+    </section>
+
+    <section id="program" class="section section-adaptive" data-section="program" data-header-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Ekosistem Utama SAM</span>
+            <h2 class="section-title" data-editable="programTitle">Hub Program &amp; Layanan</h2>
+          </div>
+          <div class="program-tabs" role="tablist" aria-label="Kategori Program">
+            <button type="button" class="tab-btn active" data-tab="fundraising" role="tab" aria-selected="true">E-Fundraising</button>
+            <button type="button" class="tab-btn" data-tab="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+            <button type="button" class="tab-btn" data-tab="elearning" role="tab" aria-selected="false">E-Learning</button>
+          </div>
+        </div>
+        <p class="feature-status-note reveal"><strong>Status pilot:</strong> pendaftaran relawan, website masjid, editor konten, dan TV berbasis slide tersedia. Belum tersedia: pencocokan masjid terdekat dan notifikasi DKM, KTA/absensi, pendaftaran program, poin/doorprize, QRIS/payout, marketplace/kurir, kelas/seminar, dan AI. Katalog/program yang tampil adalah informasi; pembayaran belum dapat dilakukan.</p>
+
+        <div id="fund-summary-box" class="fund-summary-box reveal">
+          <div class="fund-donut-wrap">
+            <svg viewBox="0 0 120 120" class="fund-donut-svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="48" class="donut-bg"></circle>
+              <circle id="fund-donut-arc" cx="60" cy="60" r="48" class="donut-fill" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
+            </svg>
+            <div class="fund-donut-center">
+              <strong id="fund-total-pct">0%</strong>
+              <span>Tercapai</span>
+            </div>
+          </div>
+          <div class="fund-summary-info">
+            <span class="tv-mini-badge">Transparansi Dana Real-Time</span>
+            <h3 id="fund-total-raised">Rp 0</h3>
+            <p id="fund-total-meta" class="fund-meta-text">dari total target Rp 0 lintas program aktif SAM.</p>
+            <div id="fund-mini-bars" class="fund-mini-bars"></div>
+          </div>
+        </div>
+
+        <div class="sam-carousel program-carousel" id="program-carousel">
+          <span id="program-carousel-status" class="sr-only" aria-live="polite"></span>
+          <button type="button" id="program-carousel-prev" class="sam-carousel-arrow" aria-label="Program sebelumnya" hidden><span aria-hidden="true">←</span></button>
+          <div class="sam-carousel-viewport"><div id="program-stage" class="program-grid reveal sam-carousel-track" aria-live="polite"></div></div>
+          <button type="button" id="program-carousel-next" class="sam-carousel-arrow" aria-label="Program berikutnya" hidden><span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="section" data-section="fitur" data-header-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Inovasi &amp; Kolaborasi Nyata</span>
+            <h2 class="section-title">Fitur Pintar Kemasjidan</h2>
+          </div>
+          <div class="filter-pills" id="feature-tabs">
+            <button type="button" class="pill active" data-ftab="direktori">Direktori Masjid</button>
+            <button type="button" class="pill" data-ftab="mbm">Masjid Bantu Masjid</button>
+            <button type="button" class="pill" data-ftab="kpi">Cek Skor KPI</button>
+            <button type="button" class="pill" data-ftab="toolkit">Zakat &amp; Tasbih</button>
+          </div>
+        </div>
+
+        <div id="panel-direktori" class="feature-panel reveal">
+          <div class="toolbar-row">
+            <input type="search" id="mosque-search" class="search-input" placeholder="Cari nama masjid atau wilayah (misal: Pamulang, Ciputat)...">
+            <select id="mosque-tag-filter" class="select-input">
+              <option value="Semua">Semua Program &amp; Branding</option>
+              <option value="Masjid Musafir">Masjid Musafir Indonesia</option>
+              <option value="Dapur Indonesia">Masjid Dapur Indonesia</option>
+              <option value="Masjid Mualaf">Masjid Mualaf Indonesia</option>
+              <option value="Digital Academy">Digital Academy</option>
+              <option value="Kajian Subuh">Kajian Subuh</option>
+              <option value="Layanan Sosial">Layanan Sosial</option>
+              <option value="Ramah Pemuda">Ramah Pemuda</option>
+            </select>
+          </div>
+          <div id="mosque-grid" class="card-grid"></div>
+        </div>
+
+        <div id="panel-mbm" class="feature-panel hidden">
+          <div class="toolbar-row">
+            <div class="filter-pills" id="mbm-filters">
+              <button type="button" class="pill active" data-mbm="Semua">Semua Papan</button>
+              <button type="button" class="pill" data-mbm="Butuh">Butuh Bantuan</button>
+              <button type="button" class="pill" data-mbm="Berbagi">Siap Berbagi</button>
+            </div>
+            <button type="button" id="btn-open-mbm" class="btn btn-primary btn-sm">+ Posting Kebutuhan / Bantuan</button>
+          </div>
+          <div id="mbm-grid" class="card-grid"></div>
+        </div>
+
+        <div id="panel-kpi" class="feature-panel hidden">
+          <div class="kpi-layout">
+            <div class="kpi-checklist-box">
+              <h3>Audit Mandiri Standarisasi KPI Masjid</h3>
+              <p class="sub-note">Centang indikator yang sudah berjalan rutin di masjid Anda untuk melihat skor kemakmuran masjid.</p>
+              <div id="kpi-items" class="kpi-items"></div>
+            </div>
+            <div class="kpi-result-box">
+              <span class="eyebrow">Hasil Pemetaan KPI</span>
+              <div class="kpi-score-ring">
+                <strong id="kpi-score-num">0%</strong>
+                <span id="kpi-grade-badge" class="kpi-grade">Grade C</span>
+              </div>
+              <h4 id="kpi-status-title">Tahap Rintisan</h4>
+              <p id="kpi-advice" class="sub-note">Pilih indikator di sebelah kiri untuk mendapatkan rekomendasi program pendampingan SAM.</p>
+              <button type="button" id="btn-send-kpi" class="btn btn-primary btn-full">Konsultasi Hasil via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-toolkit" class="feature-panel hidden">
+          <div class="toolkit-layout">
+            <div class="tool-card">
+              <span class="eyebrow">Kalkulator Syariah</span>
+              <h3>Hitung Zakat (2,5%)</h3>
+              <div class="mini-tabs" id="zakat-mode-tabs">
+                <button type="button" class="mini-tab active" data-zmode="profesi">Zakat Profesi</button>
+                <button type="button" class="mini-tab" data-zmode="maal">Zakat Maal</button>
+              </div>
+              <div class="form-group">
+                <label for="z-income" id="z-income-label">Penghasilan Bersih per Bulan (Rp)</label>
+                <input type="number" id="z-income" min="0" step="100000" placeholder="Contoh: 10000000">
+              </div>
+              <div class="form-group">
+                <label for="z-bonus" id="z-bonus-label">Bonus / Pendapatan Lain (Rp)</label>
+                <input type="number" id="z-bonus" min="0" step="100000" placeholder="0">
+              </div>
+              <div class="zakat-output">
+                <span id="z-nisab-status" class="nisab-badge">Masukkan nominal untuk menghitung</span>
+                <strong id="z-total">Rp 0</strong>
+                <small>Estimasi nisab setara 85 gr emas (~Rp 127,5 jt/tahun atau ~Rp 10,6 jt/bulan).</small>
+              </div>
+              <button type="button" id="btn-pay-zakat" class="btn btn-primary btn-full">Salurkan via Gerakan Sadar Zakat</button>
+            </div>
+
+            <div class="tool-card">
+              <span class="eyebrow">Ibadah Harian</span>
+              <h3>Tasbih Digital &amp; Dzikir</h3>
+              <div class="dzikir-selector" id="dzikir-selector">
+                <button type="button" class="mini-tab active" data-dzikir="Subhanallah" data-arabic="سُبْحَانَ اللَّهِ">Subhanallah</button>
+                <button type="button" class="mini-tab" data-dzikir="Alhamdulillah" data-arabic="الْحَمْدُ لِلَّهِ">Alhamdulillah</button>
+                <button type="button" class="mini-tab" data-dzikir="Allahu Akbar" data-arabic="اللَّهُ أَكْبَرُ">Allahu Akbar</button>
+                <button type="button" class="mini-tab" data-dzikir="Astaghfirullah" data-arabic="أَسْتَغْفِرُ اللَّهَ">Istighfar</button>
+              </div>
+              <p id="tasbih-arabic" class="arabic-text tasbih-arabic">سُبْحَانَ اللَّهِ</p>
+              <button type="button" id="btn-tasbih-tap" class="tasbih-circle">
+                <strong id="tasbih-count">0</strong>
+                <span id="tasbih-target-label">Target 33 • Ketuk</span>
+              </button>
+              <div class="tasbih-controls">
+                <select id="tasbih-target" class="select-input">
+                  <option value="33">Target 33</option>
+                  <option value="99">Target 99</option>
+                  <option value="0">Tanpa Batas</option>
+                </select>
+                <button type="button" id="btn-tasbih-reset" class="btn btn-outline btn-sm">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="masjid-hub" class="section section-adaptive" data-section="masjid-hub" data-header-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Template SAM • silaturahimantarmasjid.org/m/[slug]</span>
+            <h2 class="section-title">Template Website Masjid</h2>
+            <p class="section-description">Website publik dibuat saat masjid bergabung. DKM mengelola warna, foto, berita, program, dan profil dari portal mereka.</p>
+          </div>
+          <div class="hub-top-actions">
+            <select id="tenant-select" class="select-input" aria-label="Pilih Website Masjid"></select>
+            <button type="button" id="btn-open-register-tenant" class="btn btn-primary btn-sm">Login Relawan untuk Daftar Masjid</button>
+          </div>
+        </div>
+
+        <div class="tenant-browser-shell reveal">
+          <div class="tenant-browser-bar">
+            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="tenant-url-pill">
+              <span class="url-lock">🔒</span>
+              <code id="tenant-url-display">https://silaturahimantarmasjid.org/m/al-husainy-pamulang</code>
+            </div>
+            <button type="button" id="btn-copy-tenant-url" class="btn-copy">Salin Link</button>
+          </div>
+
+          <div class="tenant-profile-hero">
+            <div class="tenant-profile-main">
+              <div class="tenant-badge-row">
+                <span id="tenant-verified-badge" class="tv-mini-badge">Terverifikasi SAM</span>
+                <span id="tenant-city-badge" class="tenant-city-pill">Tangerang Selatan</span>
+                <span id="tenant-score-badge" class="score-pill">Grade A • ★★★★★</span>
+                <span id="tenant-branding-badges" class="tenant-badge-row"></span>
+              </div>
+              <h3 id="tenant-name">Masjid Jami' Al-Husainy</h3>
+              <p id="tenant-tagline">Pusat Ibadah, Dakwah Pemuda, dan Pemberdayaan Ekonomi Jamaah Pamulang.</p>
+              <div class="tenant-meta-row">
+                <span id="tenant-sam-id">ID: SAM0000001</span>
+                <span>•</span>
+                <span id="tenant-address">Jl. Raya Pamulang Permai, Tangerang Selatan</span>
+                <span>•</span>
+                <span id="tenant-dkm">Ketua DKM: Ust. H. Ahmad Fauzi</span>
+              </div>
+            </div>
+            <div class="tenant-profile-actions">
+              <a id="tenant-maps-link" href="https://maps.google.com/?q=Pamulang+Tangerang+Selatan" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Buka Google Maps</a>
+              <button type="button" id="btn-tenant-tv" class="btn btn-soft btn-sm">Mode TV Masjid Ini</button>
+              <a id="tenant-site-preview-link" href="masjid-site.html?slug=al-husainy-pamulang" class="btn btn-outline btn-sm">Buka Web Mandiri ↗</a>
+              <a id="tenant-dkm-login-link" href="index.html?login=dkm" class="btn btn-primary btn-sm">Kelola Portal DKM →</a>
+            </div>
+          </div>
+
+          <div class="tenant-subtabs" role="tablist" aria-label="Menu Website Masjid">
+            <button type="button" class="pill active" data-ttab="feed">Feed Kabar (ala FB)</button>
+            <button type="button" class="pill" data-ttab="fundraising">E-Fundraising Masjid</button>
+            <button type="button" class="pill" data-ttab="store">Katalog / UMKM Jamaah</button>
+            <button type="button" class="pill" data-ttab="dkm">Struktur &amp; Program DKM</button>
+          </div>
+
+          <div id="tenant-panel-feed" class="tenant-panel">
+            <form id="tenant-post-form" class="tenant-composer">
+              <input type="text" id="tenant-post-author" placeholder="Nama Pengurus DKM (mis. Seksi Pemuda DKM)" required>
+              <textarea id="tenant-post-body" rows="2" placeholder="Bagikan kabar kajian, laporan kas Jumat, atau kegiatan masjid ini..." required></textarea>
+              <div class="tenant-composer-foot">
+                <span class="check-pill">Konsep feed lokal untuk pratinjau</span>
+                <button type="submit" class="btn btn-primary btn-sm">Posting ke Web Masjid</button>
+              </div>
+            </form>
+            <div id="tenant-feed-list" class="tenant-feed-list"></div>
+          </div>
+
+          <div id="tenant-panel-fundraising" class="tenant-panel hidden">
+            <div id="tenant-fund-grid" class="program-grid"></div>
+          </div>
+
+          <div id="tenant-panel-store" class="tenant-panel hidden">
+            <div id="tenant-store-grid" class="program-grid"></div>
+          </div>
+
+          <div id="tenant-panel-dkm" class="tenant-panel hidden">
+            <div class="dkm-split-grid">
+              <div class="dkm-box">
+                <h4>Struktur Pengurus DKM</h4>
+                <div id="tenant-dkm-list" class="dkm-list"></div>
+              </div>
+              <div class="dkm-box">
+                <h4>Program Kerja Masjid</h4>
+                <div id="tenant-program-list" class="dkm-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tentang" class="section" data-section="tentang" data-header-theme="light">
+      <div class="container">
+        <div class="about-intro reveal">
+          <span class="eyebrow">Profil &amp; Prinsip</span>
+          <h2 class="section-title" data-editable="tentangTitle">Apa Itu Silaturahim Antar Masjid?</h2>
+          <p class="lead-text" data-editable="tentangDesc">
+            SAM adalah Program Amal Sholeh yang menjadi media silaturahim terbuka bagi masjid-masjid dan entitas dakwah di seluruh Indonesia dan dunia. Prinsip kami: Silaturahim, Kolaborasi, Eksekusi — Teman Belajar, Teman Bergerak, Teman Berjuang.
+          </p>
+        </div>
+
+        <div class="vision-grid reveal">
+          <article class="vision-card">
+            <h3>Latar Belakang</h3>
+            <p data-editable="bgText">Menjembatani kesenjangan antara masjid yang sudah makmur dan masjid yang masih terbatas dana, SDM, serta kreativitas program agar kolaborasi nyata segera terwujud.</p>
+          </article>
+          <article class="vision-card">
+            <h3>Visi</h3>
+            <p data-editable="visiText">Mencetak Masjid Makmur Berkah Berlimpah yang saling berkolaborasi sesuai tuntunan Al-Qur'an dan As-Sunnah seperti teladan Masjid Nabawi.</p>
+          </article>
+          <article class="vision-card">
+            <h3>Misi</h3>
+            <p data-editable="misiText">Silaturahim intensif, standarisasi KPI masjid, Kolaborasi Program Kemasjidan (KPK), pendampingan eksekusi langsung, dan sistem amal jariyah yang berkelanjutan.</p>
+          </article>
+        </div>
+
+        <div class="pillars-wrap reveal">
+          <h3 class="sub-heading">Lima Pilar SAM</h3>
+          <div id="pillars-grid" class="pillars-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pustaka" class="section section-adaptive" data-section="pustaka" data-header-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Khazanah Dalil</span>
+            <h2 class="section-title">Al-Qur'an &amp; Hadits</h2>
+          </div>
+          <div class="program-tabs" id="pustaka-mode-tabs">
+            <button type="button" class="tab-btn active" data-pmode="quran">Al-Qur'an (114 Surat)</button>
+            <button type="button" class="tab-btn" data-pmode="hadits">Hadits (6 Kitab)</button>
+            <button type="button" class="tab-btn" data-pmode="doa">Doa Harian</button>
+          </div>
+        </div>
+
+        <div id="panel-quran" class="reveal">
+          <div class="toolbar-row">
+            <select id="quran-surah-select" class="select-input">
+              <option value="1">1. Al-Fatihah (7 Ayat)</option>
+            </select>
+            <input type="search" id="quran-ayat-search" class="search-input" placeholder="Cari kata / nomor ayat di surat ini...">
+            <label class="check-pill"><input type="checkbox" id="toggle-latin" checked> Latin</label>
+            <label class="check-pill"><input type="checkbox" id="toggle-surah-info" checked> Info</label>
+            <button type="button" id="btn-load-surah" class="btn btn-primary btn-sm">Buka Surat</button>
+          </div>
+          <div id="quran-surah-info" class="surah-info-box hidden"></div>
+          <div id="quran-audio-bar" class="quran-audio-bar hidden">
+            <div class="quran-audio-meta">
+              <span class="tv-mini-badge">Murottal Full</span>
+              <strong id="quran-audio-label">Qari: Misyari Rasyid Al-Afasi</strong>
+            </div>
+            <audio id="quran-audio" controls preload="none"></audio>
+          </div>
+          <div id="quran-ayat-list" class="pustaka-grid"></div>
+          <div id="quran-load-more-wrap" class="load-more-wrap hidden">
+            <button type="button" id="btn-load-more-ayat" class="btn btn-primary btn-sm">Muat Semua Ayat</button>
+          </div>
+        </div>
+
+        <div id="panel-hadits" class="hidden">
+          <div class="toolbar-row">
+            <select id="hadits-book-select" class="select-input">
+              <option value="Semua">Semua Kitab (Kutubus Sittah)</option>
+              <option value="Shahih Bukhari">Shahih Bukhari</option>
+              <option value="Shahih Muslim">Shahih Muslim</option>
+              <option value="Sunan Tirmidzi">Sunan Tirmidzi</option>
+              <option value="Sunan Abu Dawud">Sunan Abu Dawud</option>
+              <option value="Sunan An-Nasa'i">Sunan An-Nasa'i</option>
+              <option value="Sunan Ibnu Majah">Sunan Ibnu Majah</option>
+            </select>
+            <input type="search" id="hadits-search" class="search-input" placeholder="Cari kata kunci hadits (misal: masjid, silaturahim, sedekah)...">
+          </div>
+          <div id="hadits-grid" class="pustaka-grid"></div>
+        </div>
+
+        <div id="panel-doa" class="hidden">
+          <div class="toolbar-row">
+            <input type="search" id="doa-search" class="search-input" placeholder="Cari doa harian (misal: masuk masjid, keluar rumah, tidur, makan)...">
+          </div>
+          <div id="doa-grid" class="pustaka-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join-volunteer" class="volunteer-join-section" data-section="join-volunteer" data-header-theme="light" aria-labelledby="volunteer-join-title">
+      <div class="container volunteer-join-grid">
+        <div class="volunteer-join-copy">
+          <span class="eyebrow">BERGERAK BERSAMA SAM</span>
+          <h2 id="volunteer-join-title">Gabung jadi Relawan SAM</h2>
+          <p>Bantu menghubungkan masjid, menggerakkan program, dan melayani jamaah. Setelah bergabung, relawan dapat mengajukan masjid untuk masuk ke jaringan SAM.</p>
+          <div class="volunteer-join-actions">
+            <a class="btn btn-primary" href="/relawan/">Daftar sebagai Relawan</a>
+            <a class="volunteer-mosque-link" href="#masjid-hub">Lihat pratinjau masjid</a>
+          </div>
+          <div class="volunteer-link-row"><span>Link resmi:</span><a id="volunteer-official-link" href="/relawan/">https://silaturahimantarmasjid.org/relawan/</a><button id="copy-volunteer-link" type="button" class="btn-icon-pill">Salin</button></div>
+        </div>
+        <a class="volunteer-preview-card" href="/relawan/" aria-label="Pratinjau halaman pendaftaran Relawan SAM">
+          <div class="volunteer-preview-browser"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="volunteer-preview-url">silaturahimantarmasjid.org/relawan/</span><span class="preview-lock" aria-hidden="true">HTTPS</span></div>
+          <div class="volunteer-preview-content"><span class="volunteer-preview-icon" aria-hidden="true">✦</span><div><strong>Gabung dalam gerakan SAM</strong><p>Kenali proses bergabung dan ajukan masjid ke jaringan SAM setelah login.</p><span>Lihat info relawan ↗</span></div></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <img src="Logo SAM Putih.png" alt="Logo SAM" class="footer-logo">
+        <strong>SAM — Silaturahim Antar Masjid Indonesia</strong>
+        <p>Masjid Makmur, Indonesia Maju. Ekosistem kolaborasi digital Web &amp; Android PWA bagi DKM, pemuda, dan jamaah lintas masjid.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi Cepat</h4>
+        <div class="footer-nav-list">
+          <a href="#home">Home &amp; Jadwal Sholat</a>
+          <a href="#program">E-Fundraising &amp; E-Commerce</a>
+          <a href="#fitur">Direktori, MBM &amp; Cek KPI</a>
+          <a href="#pustaka">Al-Qur'an 114 Surat &amp; Hadits</a>
+          <a href="#masjid-hub">Pratinjau Website Masjid</a>
+          <a href="/relawan/">Gabung jadi Relawan SAM</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Kanal Resmi SAM</h4>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/silaturahim.antar.masjid" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
+          <a href="https://instagram.com/silaturahim.antar.masjid" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+          <a href="https://tiktok.com/@silaturahim.antar.masjid" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
+          <a href="https://x.com/SilaAntarMasjid" target="_blank" rel="noopener noreferrer" class="social-pill">X (Twitter)</a>
+          <a href="https://t.me/silaturahimantarmasjid" target="_blank" rel="noopener noreferrer" class="social-pill">Telegram</a>
+          <a href="https://www.linkedin.com/in/silaturahim-antar-masjid-745551368?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+          <a href="https://whatsapp.com/channel/0029VbAwaAb5kg7DLijb0N2b" target="_blank" rel="noopener noreferrer" class="social-pill">WA Channel</a>
+          <a href="index.html?login=dkm" class="social-pill">Portal DKM</a>
+          <a href="index.html?login=admin" class="social-pill">Portal Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> Silaturahim Antar Masjid Indonesia.</span>
+      <a href="#home">Kembali ke Atas ↑</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Aplikasi Mobile">
+    <a href="#home" class="mnav-item active" data-target="home"><span>Home</span></a>
+    <a href="#program" class="mnav-item" data-target="program"><span>Program</span></a>
+    <a href="#fitur" class="mnav-item" data-target="fitur"><span>Fitur</span></a>
+    <a href="#pustaka" class="mnav-item" data-target="pustaka"><span>Pustaka</span></a>
+    <button type="button" id="btn-mobile-tv" class="mnav-item"><span>TV Mode</span></button>
+  </nav>
+
+  <div id="tv-overlay" class="tv-overlay" data-tv-slide="0" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mode TV Masjid">
+    <div class="tv-bg-ambient" aria-hidden="true">
+      <div class="tv-orb tv-orb-1"></div>
+      <div class="tv-orb tv-orb-2"></div>
+      <div class="tv-grid-shimmer"></div>
+    </div>
+
+    <div class="tv-progress-track" aria-hidden="true">
+      <div id="tv-progress-fill" class="tv-progress-fill"></div>
+    </div>
+
+    <div class="tv-top">
+      <div class="tv-brand">
+        <img src="Logo SAM Putih.png" alt="SAM" class="tv-logo">
+        <div>
+          <strong data-editable="tvMosqueName">Masjid Jejaring SAM Indonesia</strong>
+          <span id="tv-date-str">Minggu, 29 November 2026</span>
+        </div>
+      </div>
+
+      <div class="tv-controls">
+        <span id="tv-mini-clock" class="tv-mini-clock">--:--:-- WIB</span>
+        <div class="tv-slide-dots" id="tv-slide-dots" role="tablist" aria-label="Slide TV Masjid">
+          <button type="button" class="tv-dot active" data-slide="0">Jam</button>
+          <button type="button" class="tv-dot" data-slide="1">Dalil</button>
+          <button type="button" class="tv-dot" data-slide="2">Info SAM</button>
+        </div>
+        <button type="button" id="btn-tv-iqomah" class="btn-tv-ctrl btn-tv-iqomah" title="Simulasi Layar Hitung Mundur Iqomah">Iqomah</button>
+        <button type="button" id="btn-tv-pause" class="btn-tv-ctrl" aria-label="Jeda atau Lanjut Slide">Jeda</button>
+        <button type="button" id="btn-close-tv" class="btn-tv-exit">Keluar (ESC)</button>
+      </div>
+    </div>
+
+    <div class="tv-stage">
+      <div class="tv-slide active" data-slide-panel="0">
+        <div class="tv-live-pill">
+          <span class="tv-live-dot"></span>
+          <span id="tv-live-loc">LIVE • Jadwal Sholat Tangerang Selatan</span>
+        </div>
+        <div id="tv-clock" class="tv-clock">--:--:--</div>
+        <div id="tv-next-badge" class="tv-next-badge">Menuju Waktu Sholat...</div>
+      </div>
+
+      <div class="tv-slide" data-slide-panel="1">
+        <span class="tv-slide-kicker">Mutiara Ayat &amp; Hadits Pilihan</span>
+        <p id="tv-quote-arabic" class="arabic-text tv-quote-arabic"></p>
+        <p id="tv-quote-text" class="tv-quote-text"></p>
+        <span id="tv-quote-ref" class="tv-quote-ref"></span>
+      </div>
+
+      <div class="tv-slide" data-slide-panel="2">
+        <span class="tv-slide-kicker">Info &amp; Gerakan Terkini SAM</span>
+        <div class="tv-info-grid">
+          <div class="tv-info-card">
+            <span id="tv-news-cat" class="tv-mini-badge">Kopdar</span>
+            <h3 id="tv-news-title"></h3>
+            <p id="tv-news-excerpt"></p>
+            <span id="tv-news-date" class="tv-info-meta"></span>
+          </div>
+          <div class="tv-info-card tv-fund-card">
+            <span class="tv-mini-badge">E-Fundraising Aktif</span>
+            <h3 id="tv-fund-title"></h3>
+            <p id="tv-fund-desc"></p>
+            <div class="tv-fund-track"><div id="tv-fund-fill" class="tv-fund-fill"></div></div>
+            <div class="tv-fund-stats">
+              <span id="tv-fund-raised">Rp 0</span>
+              <span id="tv-fund-target">Target Rp 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tv-iqomah-screen" class="tv-iqomah-screen hidden" aria-live="polite">
+      <span id="iqomah-kicker" class="tv-slide-kicker">MENUJU IQOMAH</span>
+      <div id="iqomah-timer" class="iqomah-timer">00:10</div>
+      <h3 id="iqomah-headline" class="iqomah-headline">Persiapan Sholat Berjamaah</h3>
+      <p id="iqomah-sub" class="iqomah-sub">Mohon tenangkan suasana dan bersiap menempati shaf terdepan.</p>
+      <div class="iqomah-actions">
+        <button type="button" id="btn-iqomah-demo10" class="btn-tv-ctrl">Demo 10 Detik</button>
+        <button type="button" id="btn-iqomah-real10" class="btn-tv-ctrl">Real 10 Menit</button>
+        <button type="button" id="btn-iqomah-back" class="btn-tv-exit">Kembali ke Slide TV</button>
+      </div>
+    </div>
+
+    <div class="tv-bottom-block">
+      <div id="tv-prayer-bar" class="tv-prayer-bar"></div>
+      <div class="tv-marquee-wrap">
+        <div class="tv-marquee" data-editable="tvRunningText">
+          Luruskan dan rapatkan shaf sebelum sholat dimulai • Mohon nonaktifkan nada dering HP • Mari sukseskan gerakan Masjid Bantu Masjid &amp; Silaturahim Antar Masjid Indonesia •
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div id="modal-news-detail" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span id="detail-tag" class="card-tag"></span>
+      <h3 id="detail-title"></h3>
+      <p id="detail-meta" class="detail-meta"></p>
+      <div id="detail-gallery" class="admin-detail-gallery"></div>
+      <p id="detail-summary" class="detail-summary"></p>
+      <p id="detail-body" class="detail-body"></p>
+      <a id="detail-source" class="detail-source hidden" target="_blank" rel="noopener noreferrer">Buka sumber berita ↗</a>
+    </div>
+
+    <div id="modal-program-detail" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span id="program-detail-category" class="card-tag"></span><h3 id="program-detail-title"></h3>
+      <p id="program-detail-body" class="detail-body"></p><div id="program-detail-gallery" class="admin-detail-gallery"></div>
+    </div>
+
+    <div id="modal-donate" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span id="donate-scope-badge" class="eyebrow">E-Fundraising SAM • Auto-Settlement</span>
+      <h3 id="donate-program-title">Infak Sekarang</h3>
+
+      <div id="donate-step-form">
+        <form id="donate-form">
+          <div class="preset-row" id="donate-presets">
+            <button type="button" class="preset-btn" data-amount="25000">Rp 25 rb</button>
+            <button type="button" class="preset-btn active" data-amount="50000">Rp 50 rb</button>
+            <button type="button" class="preset-btn" data-amount="100000">Rp 100 rb</button>
+            <button type="button" class="preset-btn" data-amount="250000">Rp 250 rb</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-amount">Nominal Sedekah (Rp)</label>
+              <input type="number" id="d-amount" min="10000" step="5000" value="50000" required>
+            </div>
+            <div class="form-group">
+              <label for="d-method">Metode Otomatis</label>
+              <select id="d-method">
+                <option value="QRIS">QRIS Instan (Semua E-Wallet/Bank)</option>
+                <option value="BSI_VA">Virtual Account BSI (SAM)</option>
+                <option value="MANDIRI_VA">Virtual Account Mandiri (SAM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-name">Nama Muhsinin / Donatur</label>
+              <input type="text" id="d-name" placeholder="Hamba Allah" required>
+            </div>
+            <div class="form-group">
+              <label for="d-wa">Nomor WhatsApp Donatur</label>
+              <input type="tel" id="d-wa" placeholder="081234567890" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="d-city">Kota / Wilayah</label>
+              <input type="text" id="d-city" placeholder="Tangerang Selatan">
+            </div>
+            <div class="form-group">
+              <label for="d-prayer">Pesan Doa (Opsional)</label>
+              <input type="text" id="d-prayer" placeholder="Semoga berkah &amp; istiqomah">
+            </div>
+          </div>
+          <div class="settlement-note">
+            <span>🏦</span>
+            <span>Catatan: Payment gateway belum tersambung. Permintaan donasi hanya tercatat sebagai menunggu pembayaran; jangan transfer sebelum instruksi pembayaran resmi tersedia.</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Buat Invoice QRIS / VA Otomatis</button>
+        </form>
+      </div>
+
+      <div id="donate-step-qris" class="qris-checkout-box hidden">
+        <div class="qris-header-row">
+          <span class="tv-mini-badge" id="qris-inv-code">INV-SAM-0001</span>
+          <strong id="qris-amount-label">Rp 50.000</strong>
+        </div>
+        <div class="qris-qr-frame">
+          <svg id="qris-svg-preview" viewBox="0 0 120 120" class="qris-svg" aria-label="Simulasi Kode QRIS SAM"></svg>
+          <span class="qris-merchant">Contoh tampilan saja · QR pembayaran belum aktif</span>
+        </div>
+        <div id="qris-webhook-status" class="webhook-status-box">
+          Gateway belum terhubung. Jangan gunakan QR ini untuk transfer.
+        </div>
+        <div class="card-btn-row">
+          <button type="button" id="btn-simulate-webhook-paid" class="btn btn-primary btn-sm" disabled>Payment gateway belum aktif</button>
+          <button type="button" id="btn-qris-back" class="btn btn-outline btn-sm">Ubah Nominal</button>
+        </div>
+      </div>
+
+      <div id="donate-step-receipt" class="wa-receipt-box hidden">
+        <div class="receipt-badge-ok">Status pembayaran</div>
+        <div id="wa-bubble-preview" class="wa-bubble-preview"></div>
+        <div class="card-btn-row">
+          <button type="button" id="btn-open-wa-receipt" class="btn btn-primary btn-sm">Buka Chat WA Donatur</button>
+          <button type="button" class="btn btn-outline btn-sm" data-close-modal>Selesai</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-register-tenant" class="modal-box modal-box--wide hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">Registrasi &amp; Website Masjid</span>
+      <h3>Buat Website Masjid Baru</h3>
+      <p class="modal-desc">Pendaftaran membuat akun dan website berstatus menunggu verifikasi. Kredensial dikirim melalui WhatsApp jika Fonnte sudah dikonfigurasi.</p>
+      <form id="register-tenant-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rt-name">Nama Masjid</label>
+            <input type="text" id="rt-name" required placeholder="Contoh: Masjid Al-Ikhlas">
+          </div>
+          <div class="form-group">
+            <label for="rt-provinsi">Provinsi</label>
+            <select id="rt-provinsi" required>
+              <option value="">Pilih Provinsi...</option>
+            </select>
+          </div>
+        </div>
+        <div class="slug-preview-pill">
+          <span>URL Website:</span>
+          <code id="rt-slug-preview">silaturahimantarmasjid.org/m/masjid-baru</code>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rt-city">Kota / Kabupaten</label>
+            <select id="rt-city" required>
+              <option value="">Pilih Kota/Kabupaten...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rt-kecamatan">Kecamatan</label>
+            <select id="rt-kecamatan" required><option value="">Pilih Kecamatan...</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rt-desa">Desa / Kelurahan</label>
+            <select id="rt-desa" required><option value="">Pilih Desa/Kelurahan...</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rt-dkm">Ketua / PIC DKM</label>
+            <input type="text" id="rt-dkm" required placeholder="Ust. Fulan">
+          </div>
+          <div class="form-group">
+            <label for="rt-wa">No. WhatsApp DKM (Aktif)</label>
+            <input type="tel" id="rt-wa" required placeholder="0812xxxxxxxx">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rt-address">Alamat Lengkap Masjid</label>
+            <input type="text" id="rt-address" required placeholder="Jl. ...">
+          </div>
+          <div class="form-group">
+            <label for="rt-pass">Password Portal DKM</label>
+            <input type="password" id="rt-pass" minlength="10" required placeholder="Min. 10 karakter">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="rt-tagline">Tagline / Fokus Program Masjid</label>
+          <input type="text" id="rt-tagline" required placeholder="Masjid Ramah Pemuda &amp; Pusat Pemberdayaan Umat">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Buat Web &amp; Kirim ID ke WhatsApp</button>
+      </form>
+    </div>
+
+    <div id="modal-wa-credential" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">Auto-Provisioning WhatsApp (Fonnte)</span>
+      <h3>Website Masjid Berhasil Dibuat!</h3>
+      <div class="receipt-badge-ok">✓ Pesan ID SAM &amp; Password Siap Terkirim Otomatis ke WhatsApp PIC</div>
+      <div id="wa-cred-preview" class="wa-bubble-preview"></div>
+      <div class="card-btn-row">
+        <a href="index.html?login=dkm" class="btn btn-primary btn-sm">Buka Portal DKM</a>
+        <button type="button" class="btn btn-outline btn-sm" data-close-modal>Lihat Web Masjid</button>
+      </div>
+    </div>
+
+    <div id="modal-cart" class="modal-box modal-box--wide hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">E-Commerce SAM • RajaOngkir</span>
+      <h3>Keranjang &amp; Checkout</h3>
+      <div id="cart-items-list" class="cart-list"></div>
+      <form id="cart-checkout-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ec-name">Nama Pemesan</label>
+            <input type="text" id="ec-name" required placeholder="Nama lengkap">
+          </div>
+          <div class="form-group">
+            <label for="ec-wa">No. WhatsApp</label>
+            <input type="tel" id="ec-wa" required placeholder="0812xxxxxxxx">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ec-city">Kota Tujuan</label>
+            <select id="ec-city" required>
+              <option value="Tangerang Selatan|12000">Tangerang Selatan (Jabodetabek)</option>
+              <option value="DKI Jakarta|12000">DKI Jakarta</option>
+              <option value="Bandung|18000">Bandung</option>
+              <option value="Semarang|24000">Semarang</option>
+              <option value="Surabaya|28000">Surabaya</option>
+              <option value="Luar Jawa|42000">Luar Pulau Jawa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ec-courier">Kurir Pengiriman</label>
+            <select id="ec-courier">
+              <option value="JNE REG|1">JNE REG</option>
+              <option value="POS Kilat|0.9">POS Indonesia</option>
+              <option value="TIKI REG|1.05">TIKI REG</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ec-address">Alamat Pengiriman Lengkap</label>
+          <input type="text" id="ec-address" required placeholder="Jl., RT/RW, Kecamatan, Kode Pos">
+        </div>
+        <div class="courier-summary">
+          <div class="courier-summary-row"><span>Subtotal Produk</span><strong id="cart-subtotal-price">Rp 0</strong></div>
+          <div class="courier-summary-row"><span>Estimasi Ongkir</span><strong id="cart-shipping-price">Rp 0</strong></div>
+          <div class="courier-summary-row total"><span>Total Bayar</span><strong id="cart-total-price">Rp 0</strong></div>
+        </div>
+        <p class="modal-desc">Pesanan akan tercatat sebagai menunggu pembayaran. Gateway pembayaran dan ongkir resmi belum aktif.</p>
+        <button type="submit" id="btn-checkout-cart" class="btn btn-primary btn-full">Buat Pesanan</button>
+      </form>
+    </div>
+
+    <div id="modal-course" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">E-Learning SAM</span>
+      <h3 id="course-modal-title">Daftar Kelas</h3>
+      <p id="course-modal-meta" class="modal-desc"></p>
+      <form id="course-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Nama Peserta</label>
+            <input type="text" id="c-name" required placeholder="Nama lengkap">
+          </div>
+          <div class="form-group">
+            <label for="c-wa">No. WhatsApp Peserta</label>
+            <input type="tel" id="c-wa" required placeholder="0812xxxxxxxx">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-masjid">Asal Masjid / Kota</label>
+            <input type="text" id="c-masjid" required placeholder="Contoh: Masjid Al-Husainy">
+          </div>
+          <div class="form-group">
+            <label for="c-method">Metode Pembayaran</label>
+            <select id="c-method">
+              <option value="Rekening">Transfer Bank SMBC (521)</option>
+              <option value="E-Wallet">E-Wallet DANA</option>
+              <option value="QRIS">QRIS SAM</option>
+            </select>
+          </div>
+        </div>
+        <p class="modal-desc">Pendaftaran tercatat menunggu pembayaran. Link kelas belum tersedia melalui sistem ini.</p>
+        <button type="submit" class="btn btn-primary btn-full">Daftar Training Sekarang</button>
+      </form>
+    </div>
+
+    <div id="modal-mbm" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">Papan Matchmaking</span>
+      <h3>Posting Kebutuhan / Bantuan</h3>
+      <form id="mbm-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="m-type">Tipe</label>
+            <select id="m-type">
+              <option value="Butuh">Butuh Bantuan</option>
+              <option value="Berbagi">Siap Berbagi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-loc">Wilayah</label>
+            <input type="text" id="m-loc" required placeholder="Pamulang / Ciputat">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="m-masjid">Nama Masjid / Donatur</label>
+          <input type="text" id="m-masjid" required placeholder="Masjid...">
+        </div>
+        <div class="form-group">
+          <label for="m-desc">Detail Kebutuhan / Bantuan</label>
+          <textarea id="m-desc" rows="3" required placeholder="Contoh: Butuh 20 roll karpet / Siap berbagi 50 paket beras"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Tampilkan di Papan</button>
+      </form>
+    </div>
+
+    <div id="modal-login" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">Akses Portal Ekosistem SAM</span>
+      <h3 id="login-modal-title">Masuk Portal SAM</h3>
+      <p id="login-modal-desc" class="modal-desc">Masuk dengan akun DKM, Admin SAM, atau ID Relawan. Jenis akun dikenali otomatis.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-user" id="login-user-label">Username, ID SAM, atau ID Relawan</label>
+          <input type="text" id="login-user" autocomplete="username" required placeholder="Masukkan akun Anda">
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" autocomplete="current-password" required placeholder="Masukkan password">
+        </div>
+        <p class="login-preview-note">Akun relawan masuk menggunakan ID Relawan. Akun DKM dan Admin tetap memakai akun masing-masing.</p>
+        <p id="login-error" class="login-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Login</button>
+      </form>
+    </div>
+
+    <div id="modal-add-news" class="modal-box hidden" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+      <span class="eyebrow">CMS Info Terkini</span>
+      <h3>Tambah Berita Baru</h3>
+      <form id="add-news-form">
+        <div class="form-group">
+          <label for="n-title">Judul Berita</label>
+          <input type="text" id="n-title" required placeholder="Kopdar SAM Regional...">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="n-cat">Kategori</label>
+            <select id="n-cat">
+              <option value="Kopdar">Kopdar</option>
+              <option value="Kolaborasi">Kolaborasi</option>
+              <option value="Sosial">Sosial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="n-date">Tanggal</label>
+            <input type="text" id="n-date" placeholder="Otomatis tanggal hari ini">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="n-excerpt">Ringkasan berita</label>
+          <textarea id="n-excerpt" rows="3" maxlength="600" required placeholder="Ringkas inti kabar dalam beberapa kalimat."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="n-body">Isi lengkap berita</label>
+          <textarea id="n-body" rows="8" maxlength="12000" required placeholder="Tulis isi lengkap berita di sini."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="n-source">Tautan sumber (opsional)</label>
+          <input type="url" id="n-source" maxlength="2048" placeholder="https://contoh.id/berita">
+          <small>Gunakan tautan HTTPS atau HTTP menuju berita/sumber resmi.</small>
+        </div>
+        <div class="form-group">
+          <label for="n-thumb">Foto berita (opsional, maksimal 6 foto)</label>
+          <input type="file" id="n-thumb" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple>
+          <small>JPG, JPEG, PNG, atau WebP saja. Maksimal 6 foto dan 50 MB total. Foto pertama menjadi thumbnail; PDF, Word, Excel, dan file lain ditolak.</small>
+          <div id="n-images-preview" class="admin-image-preview-grid" aria-live="polite"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Publikasikan</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-add-program" class="modal-box hidden" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" data-close-modal aria-label="Tutup">&times;</button>
+    <span class="eyebrow">CMS Program SAM</span><h3>Tambah Program</h3>
+    <form id="add-program-form">
+      <div class="form-group"><label for="p-type">Jenis konten</label><select id="p-type"><option value="fundraising">E-Fundraising</option><option value="product">Produk E-Commerce</option><option value="elearning">Kelas E-Learning</option></select></div>
+      <div class="form-group"><label for="p-title">Nama konten</label><input id="p-title" required></div>
+      <div class="form-group"><label for="p-category">Kategori</label><input id="p-category" value="Kolaborasi" required></div>
+      <div class="form-group hidden" id="p-author-group"><label for="p-author">Pengajar / narasumber</label><input id="p-author" maxlength="190" placeholder="Nama pengajar"></div>
+      <div class="form-group"><label for="p-desc">Informasi lengkap</label><textarea id="p-desc" rows="3" required></textarea></div>
+      <div class="form-row"><div class="form-group"><label id="p-value-label" for="p-target">Target dana (Rp)</label><input id="p-target" type="number" min="0" value="0"></div><div class="form-group"><label for="p-images">Foto (maks. 6, kompres otomatis)</label><input id="p-images" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple><small>JPG, JPEG, PNG, atau WebP. Maksimal 6 foto dan 50 MB total; foto pertama jadi sampul. PDF, Word, Excel, dan format lain ditolak.</small></div></div>
+      <div id="p-images-preview" class="admin-detail-gallery"></div>
+      <button type="submit" class="btn btn-primary btn-full">Terbitkan Program</button>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="api-client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>
+    if (new URLSearchParams(location.search).get("view") === "tv") {
+      window.addEventListener("load", () => document.getElementById("btn-tv-trigger")?.click(), { once: true });
+    }
+  </script>
+</body>
+</html>

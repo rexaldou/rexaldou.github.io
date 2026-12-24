@@ -951,6 +951,8 @@
         liveIframe.style.display = 'none';
         document.getElementById('webActions').innerHTML = `
           <button type="button" class="mini-btn gold" onclick="openLightbox(curSamSrc, curSamCap)">${lang === 'id' ? 'Lihat Layar Penuh ⤢' : 'Inspect Full Screen ⤢'}</button>
+          <a href="demos/sam/index.html" target="_blank" rel="noopener noreferrer" class="mini-btn">${lang === 'id' ? 'Buka Demo SAM ↗' : 'Open SAM Demo ↗'}</a>
+          <a href="demos/sam/index.html?view=tv" target="_blank" rel="noopener noreferrer" class="mini-btn">${lang === 'id' ? 'Mode TV ↗' : 'TV Mode ↗'}</a>
         `;
       } else {
         deviceSwitch.style.display = 'flex';

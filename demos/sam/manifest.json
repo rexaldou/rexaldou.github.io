@@ -1,0 +1,24 @@
+{
+  "name": "SAM \u2014 Silaturahim Antar Masjid",
+  "short_name": "SAM Masjid",
+  "description": "Portal & Aplikasi Kolaborasi Silaturahim Antar Masjid Indonesia.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ea531c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "Logo SAM Original.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Logo SAM Original.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

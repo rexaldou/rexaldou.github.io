@@ -113,6 +113,12 @@
     .hero-title { max-width: 760px; margin: 0 0 20px; font: 400 clamp(3.7rem, 7.5vw, 7rem)/0.98 var(--serif); letter-spacing: -0.025em; }
     .hero-title em { color: var(--accent); }
     .hero-proof { margin: 26px 0 0; max-width: 620px; }
+    .hero-workflow { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; width: fit-content; max-width: 100%; margin-top: 20px; padding: 10px 0; border-block: 1px solid var(--border); }
+    .hero-workflow-label { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .hero-workflow-code { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font: 500 .82rem var(--mono); }
+    .hero-workflow-code span { transition: color 220ms var(--ease); }
+    .hero-workflow-code i { color: var(--muted); font-style: normal; }
+    .hero-workflow:hover .hero-workflow-code span { color: var(--accent-hover); }
     .hero-portrait { z-index: 1; aspect-ratio: 4 / 5; width: 100%; max-width: 390px; justify-self: end; border-radius: var(--radius-card); border: 1px solid var(--border-strong); background: var(--surface); }
     .hero-portrait .profile-tag { top: 16px; left: 16px; }
     .hero-portrait .profile-caption span:last-child { color: var(--accent); }
@@ -248,6 +254,10 @@
       border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
       padding: 16px; position: relative; overflow: hidden;
     }
+    .device-canvas::before, .device-canvas::after { content: ""; position: absolute; z-index: 4; width: 18px; height: 18px; border-color: var(--accent); opacity: .72; pointer-events: none; transition: width 320ms var(--ease), height 320ms var(--ease), opacity 320ms var(--ease); }
+    .device-canvas::before { top: 8px; left: 8px; border-top: 1px solid; border-left: 1px solid; }
+    .device-canvas::after { right: 8px; bottom: 8px; border-right: 1px solid; border-bottom: 1px solid; }
+    .flagship-stage:hover .device-canvas::before, .flagship-stage:hover .device-canvas::after { width: 26px; height: 26px; opacity: 1; }
     .device-frame {
       width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; border: 1px solid var(--border-strong);
       background: #0d0d11; overflow: hidden; position: relative;
@@ -496,7 +506,10 @@
       .hero-proof .metric-cell { padding: 9px 6px; overflow-wrap: anywhere; }
       .hero-proof .metric-cell strong { font-size: .75rem; line-height: 1.3; }
       .hero-proof .metric-cell span { font-size: .75rem; line-height: 1.4; }
-      .hero-mark { width: 115vw; right: -15vw; opacity: .28; }
+      .hero-mark { width: 115vw; right: -15vw; opacity: .3; }
+      .hero-workflow { gap: 8px; }
+      .hero-workflow-label { width: 100%; }
+      .hero-workflow-code { gap: 7px; font-size: .78rem; }
       .process-list { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
       .process-list li { padding: 14px 0 12px; }
       .process-list li + li { padding-left: 0; }
@@ -551,6 +564,10 @@
           <a href="#contact" class="btn btn-outline" data-i18n="cta_contact">Start a Project</a>
         </div>
         <a class="console-anchor hero-console-anchor" href="#studio-console" data-i18n="console_link">&gt; console</a>
+        <div class="hero-workflow" aria-label="Design, code, play">
+          <span class="hero-workflow-label" data-i18n="loop_label">Studio loop</span>
+          <code class="hero-workflow-code"><span>design()</span><i>→</i><span>code()</span><i>→</i><span>play()</span></code>
+        </div>
         <div class="metrics-strip hero-proof">
           <div class="metric-cell"><strong data-i18n="m1_title">Custom Systems</strong><span data-i18n="m1">Tailored, not templated</span></div>
           <div class="metric-cell"><strong data-i18n="m2_title">Fast by Design</strong><span data-i18n="m2">Lean frontend choices</span></div>
@@ -558,11 +575,11 @@
         </div>
       </div>
       <svg class="hero-mark" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-        <circle class="mark-line" cx="200" cy="200" r="174" />
-        <circle class="mark-dash" cx="200" cy="200" r="142" />
-        <path class="mark-line" d="M200 42 337 300H63L200 42Z" />
-        <path class="mark-line" d="M200 42v316M63 300h274M108 216h184M154 126h92" />
-        <circle class="mark-core" cx="200" cy="200" r="5" />
+        <path class="mark-line" d="M200 34 340 114v172L200 366 60 286V114L200 34Z" />
+        <path class="mark-line" d="m60 114 140 82 140-82M200 196v170M60 286l140-90 140 90M92 132V82h46M308 132V82h-46M92 268v50h46M308 268v50h-46" />
+        <path class="mark-dash" d="M200 64v72m0 120v78M90 126l62 36m96 56 62 36M90 274l62-36m96-56 62-36" />
+        <rect class="mark-core" x="166" y="162" width="68" height="68" rx="2" />
+        <path class="mark-line" d="M182 178h36v36h-36zM192 188h16v16h-16z" />
       </svg>
       <div class="hero-portrait profile-photo">
         <span class="profile-tag" data-i18n="prof_tag">Founder &amp; Web Specialist</span>
@@ -1229,7 +1246,7 @@
     // 8. Bilingual Dictionary
     const dict = {
       en: {
-        nav_profile: "Overview", nav_work: "Selected Work", nav_labs: "Labs", nav_calc: "Estimator", nav_bg: "Background", nav_contact: "Contact",
+        nav_profile: "Overview", nav_work: "Selected Work", nav_labs: "Labs", nav_calc: "Estimator", nav_bg: "Background", nav_contact: "Contact", loop_label: "Studio loop",
         open_kicker: "Independent Web & Visual Studio · South Tangerang", hero_title: "Websites with <em>quiet authority.</em>",
         scroll_hint: "Scroll to Explore", avail: "Available for Custom Projects",
         intro_body: "I'm <strong>Rexaldo Dhiya</strong>, the web designer and developer behind <strong>Rexdhiya</strong>. I combine Visual Communication Design (DKV) foundations with Informatics Engineering to design and build custom websites, from interface to implementation.",
@@ -1268,7 +1285,7 @@
         c_desc: "Send your brief, rough references, or configured estimate directly via WhatsApp or Email. Fast response, clear milestones.", copy_lbl: "Copy"
       },
       id: {
-        nav_profile: "Ringkasan", nav_work: "Karya Pilihan", nav_labs: "Eksperimen", nav_calc: "Estimasi", nav_bg: "Latar", nav_contact: "Kontak",
+        nav_profile: "Ringkasan", nav_work: "Karya Pilihan", nav_labs: "Eksperimen", nav_calc: "Estimasi", nav_bg: "Latar", nav_contact: "Kontak", loop_label: "Alur studio",
         open_kicker: "Studio Web Independen · Tangerang Selatan", hero_title: "Website dengan <em>karakter tenang.</em>",
         scroll_hint: "Gulir ke Bawah", avail: "Tersedia untuk Proyek Custom",
         intro_body: "Saya <strong>Rexaldo Dhiya</strong>, desainer dan developer web di balik <strong>Rexdhiya</strong>. Saya memadukan dasar Desain Komunikasi Visual (DKV) dengan Teknik Informatika untuk merancang dan membangun website custom, dari antarmuka hingga implementasi.",

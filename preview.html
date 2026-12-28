@@ -146,12 +146,19 @@
     section.chapter { padding: 104px 0; border-top: 1px solid var(--border); position: relative; z-index: 2; }
 
     .lux-card {
+      --card-tilt-x: 0deg; --card-tilt-y: 0deg; --card-lift: 0px;
       position: relative; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-card); overflow: hidden;
+      border-radius: var(--radius-card); overflow: hidden; transform-style: preserve-3d;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      transition: border-color 220ms var(--ease), transform 220ms var(--ease);
+      transform: perspective(1200px) rotateX(var(--card-tilt-y)) rotateY(var(--card-tilt-x)) translateY(var(--card-lift));
+      transition: border-color 760ms var(--ease), transform 900ms cubic-bezier(.16,1,.3,1), background-color 760ms var(--ease);
     }
-    .lux-card:hover { border-color: var(--border-strong); }
+    .lux-card::before, .lux-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
+    .lux-card::before { background: radial-gradient(ellipse 58% 48% at var(--spot-x,50%) var(--spot-y,50%), rgba(214,180,124,.075), transparent 74%); transition: opacity 820ms var(--ease); }
+    .lux-card::after { background: linear-gradient(112deg, transparent 34%, rgba(242,239,233,.055) 48%, transparent 62%); transform: translateX(-125%); transition: transform 1.25s cubic-bezier(.16,1,.3,1), opacity 300ms ease; }
+    .lux-card:hover, .lux-card.is-pointer-active, .lux-card:focus-visible { --card-lift: -4px; border-color: var(--border-strong); }
+    .lux-card:hover::before, .lux-card.is-pointer-active::before, .lux-card:focus-visible::before { opacity: 1; }
+    .lux-card:hover::after, .lux-card.is-pointer-active::after, .lux-card:focus-visible::after { opacity: 1; transform: translateX(125%); }
     .lux-card > * { position: relative; z-index: 2; }
 
     /* Chapter 01: Profile */
@@ -164,8 +171,8 @@
     .intro-body { color: var(--body); font-size: 0.98rem; font-weight: 400; max-width: 540px; margin-bottom: 28px; }
     .intro-body strong { color: var(--text); font-weight: 500; }
     .metrics-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 500px; margin-bottom: 0; }
-    .metric-cell { min-width: 0; padding: 12px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); transition: border-color 220ms var(--ease), background 220ms var(--ease); }
-    .metric-cell:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
+    .metric-cell { --card-tilt-x: 0deg; --card-tilt-y: 0deg; min-width: 0; padding: 12px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); transform: perspective(900px) rotateX(var(--card-tilt-y)) rotateY(var(--card-tilt-x)); transition: border-color 680ms var(--ease), background 680ms var(--ease), transform 880ms cubic-bezier(.16,1,.3,1); }
+    .metric-cell:hover, .metric-cell.is-pointer-active { border-color: var(--border-strong); background: var(--surface-elevated); }
     .metric-cell strong { display: block; font-family: var(--mono); font-size: 0.95rem; }
     .metric-cell span { font-size: 0.75rem; color: var(--muted); }
 
@@ -312,11 +319,14 @@
     .work-card:hover { border-color: var(--accent-border); }
     .work-visual {
       aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
-      background: #0c0c10; position: relative; display: flex; align-items: center; justify-content: center;
+      background: #0c0c10; position: relative; display: flex; align-items: center; justify-content: center; transition: border-color 760ms var(--ease);
     }
-    .work-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .work-visual:hover, .work-visual.is-pointer-active, .work-visual:focus-visible { border-color: var(--accent-border); }
+    .work-visual img { --image-x: 0px; --image-y: 0px; --image-scale: 1; position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); object-fit: cover; clip-path: inset(0); transform: translate3d(var(--image-x),var(--image-y),0) scale(var(--image-scale)); transition: transform 1.1s cubic-bezier(.16,1,.3,1), clip-path 1.15s cubic-bezier(.16,1,.3,1); }
+    .work-card.reveal:not(.visible) .work-visual img { clip-path: inset(0 0 100% 0); }
+    .work-card.reveal.visible .work-visual img { transition-delay: 140ms; }
     .work-visual.image-fallback::before { content: "SIGINT / IMAGE PREVIEW"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font: .75rem var(--mono); letter-spacing: .08em; }
-    .work-card:hover .work-visual img { transform: scale(1.025); }
+    .work-card:hover .work-visual img, .work-visual.is-pointer-active img { --image-scale: 1.035; }
 
     /* Built-In Visual Mockup: Local QR Dropzone (Zero Missing Image) */
     .qr-mockup {
@@ -433,8 +443,9 @@
     .lightbox-box img { max-width: 100%; max-height: 78vh; border-radius: var(--radius-card); border: 1px solid var(--border-strong); }
     .lightbox-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
 
-    .reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 620ms var(--ease), transform 720ms var(--ease); }
+    .reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 960ms cubic-bezier(.16,1,.3,1), transform 1120ms cubic-bezier(.16,1,.3,1); }
     .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+    .lux-card.reveal.visible { transform: perspective(1200px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg)) translateY(var(--card-lift,0px)); }
 
     .console-anchor { display: inline-flex; margin-top: 20px; color: var(--muted); text-decoration: none; font: .75rem var(--mono); transition: color 220ms var(--ease); }
     .console-anchor:hover { color: var(--accent-hover); }
@@ -498,10 +509,10 @@
     .arrival-foot-left span + span::before { content: "/"; color: var(--accent); margin-right: clamp(14px,3vw,42px); }
     .arrival-scroll { display: inline-flex; align-items: center; gap: 10px; }
     .arrival-scroll::before { content: ""; width: 32px; height: 1px; background: var(--accent); }
-    .page-wipe { position: fixed; inset: 0; z-index: 260; pointer-events: none; background: #0B0C0E; transform: scaleY(0); transform-origin: bottom; transition: transform 280ms cubic-bezier(.76,0,.24,1); }
+    .page-wipe { position: fixed; inset: 0; z-index: 260; pointer-events: none; background: #0B0C0E; transform: scaleY(0); transform-origin: bottom; transition: transform 460ms cubic-bezier(.76,0,.24,1); }
     .page-wipe.is-active { transform: scaleY(1); }
     .page-wipe.is-leaving { transform-origin: top; transform: scaleY(0); }
-    body.is-quick .reveal { transition-duration: 180ms; }
+    body.is-quick .reveal { transition-duration: 720ms; }
     .world-picker { position: fixed; inset: 0; z-index: 270; display: none; place-items: center; padding: 24px; background: rgba(5,6,8,.82); backdrop-filter: blur(14px); }
     .world-picker.is-open { display: grid; }
     body.picker-open { overflow: hidden; }
@@ -513,8 +524,15 @@
     .world-picker-close { width: 42px; height: 42px; flex: 0 0 42px; color: var(--text); border: 1px solid var(--border); background: transparent; font: 1.2rem var(--mono); cursor: pointer; transition: color 220ms var(--ease),border-color 220ms var(--ease),transform 220ms var(--ease); }
     .world-picker-close:hover { color: var(--accent-hover); border-color: var(--accent-border); transform: rotate(90deg); }
     .world-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
-    .world-choice { min-height: 180px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 18px; text-align: left; color: var(--text); border: 1px solid var(--border); background: rgba(242,239,233,.025); cursor: pointer; transform: perspective(900px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg)); transition: transform 260ms var(--ease),border-color 260ms var(--ease),background 260ms var(--ease); }
-    .world-choice:hover { border-color: var(--accent-border); background: rgba(214,180,124,.055); }
+    .world-choice { --card-tilt-x: 0deg; --card-tilt-y: 0deg; position: relative; min-height: 180px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 18px; text-align: left; color: var(--text); border: 1px solid var(--border); background: rgba(242,239,233,.025); cursor: pointer; transform: perspective(900px) rotateX(var(--card-tilt-y)) rotateY(var(--card-tilt-x)) translateY(var(--card-lift,0px)); transform-style: preserve-3d; transition: transform 900ms cubic-bezier(.16,1,.3,1),border-color 720ms var(--ease),background 720ms var(--ease); }
+    .world-choice::after { content: "↗"; position: absolute; right: 18px; bottom: 17px; color: var(--accent); font: 1rem var(--mono); opacity: 0; transform: translate(-8px,8px); transition: opacity 650ms var(--ease),transform 850ms var(--ease); }
+    .world-choice:hover, .world-choice.is-pointer-active, .world-choice:focus-visible { --card-lift: -6px; border-color: var(--accent-border); background: rgba(214,180,124,.055); }
+    .world-choice:hover::after, .world-choice.is-pointer-active::after, .world-choice:focus-visible::after { opacity: 1; transform: translate(0,0); }
+    .world-choice-name { transition: color 650ms var(--ease),transform 820ms var(--ease); }
+    .world-choice:hover .world-choice-name, .world-choice.is-pointer-active .world-choice-name, .world-choice:focus-visible .world-choice-name { color: var(--accent-hover); transform: translateY(-5px); }
+    .world-choice-index, .world-choice-type { transition: letter-spacing 760ms var(--ease),color 650ms var(--ease),transform 760ms var(--ease); }
+    .world-choice:hover .world-choice-index, .world-choice.is-pointer-active .world-choice-index, .world-choice:focus-visible .world-choice-index { letter-spacing: .16em; }
+    .world-choice:hover .world-choice-type, .world-choice.is-pointer-active .world-choice-type, .world-choice:focus-visible .world-choice-type { color: var(--body); transform: translateX(5px); }
     .world-choice-index { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .1em; }
     .world-choice-name { font: 400 clamp(1.45rem,2.5vw,2rem)/1 var(--serif); }
     .world-choice-type { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -523,14 +541,20 @@
     @media (prefers-reduced-motion: no-preference) {
       @keyframes arrival-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes glyph-drift { 0%,100% { transform: rotate(-2deg) scale(.985); } 50% { transform: rotate(2deg) scale(1.015); } }
-      .arrival-masthead, .arrival-copy > * { animation: arrival-enter 720ms var(--ease) both; }
+      @keyframes picker-enter { from { opacity: 0; transform: translateY(20px) scale(.97); filter: blur(5px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+      @keyframes choice-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      .arrival-masthead, .arrival-copy > * { animation: arrival-enter 980ms var(--ease) both; }
       .arrival-copy > :nth-child(1) { animation-delay: 100ms; }
       .arrival-copy > :nth-child(2) { animation-delay: 180ms; }
       .arrival-copy > :nth-child(3) { animation-delay: 260ms; }
       .arrival-copy > :nth-child(4) { animation-delay: 340ms; }
-      .arrival-visual { animation: arrival-enter 900ms var(--ease) 220ms both; }
+      .arrival-visual { animation: arrival-enter 1200ms var(--ease) 220ms both; }
       .arrival-glyph { animation: glyph-drift 30s ease-in-out 1s infinite; }
-      .arrival-foot { animation: arrival-enter 700ms var(--ease) 450ms both; }
+      .arrival-foot { animation: arrival-enter 980ms var(--ease) 450ms both; }
+      .world-picker.is-open .world-picker-panel { animation: picker-enter 820ms cubic-bezier(.16,1,.3,1) both; }
+      .world-picker.is-open .world-choice { animation: choice-arrive 780ms cubic-bezier(.16,1,.3,1) both; }
+      .world-picker.is-open .world-choice:nth-child(2) { animation-delay: 90ms; }
+      .world-picker.is-open .world-choice:nth-child(3) { animation-delay: 180ms; }
     }
 
     /* Responsive & Mobile Fix */
@@ -636,6 +660,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .work-card.reveal:not(.visible) .work-visual img { clip-path: none; }
     }
   </style>
 </head>
@@ -1550,29 +1575,57 @@
       setTimeout(() => moveToSection('#work', true), 190);
     }));
     function trackPointer(element, kind = 'card') {
+      const state = { x: 0, y: 0, targetX: 0, targetY: 0, frame: 0 };
+      const animate = () => {
+        state.x += (state.targetX - state.x) * 0.085;
+        state.y += (state.targetY - state.y) * 0.085;
+        const x = state.x, y = state.y;
+        if (kind === 'arrival') {
+          element.style.setProperty('--shift-x', `${(-x * 8).toFixed(2)}px`);
+          element.style.setProperty('--shift-y', `${(-y * 8).toFixed(2)}px`);
+          element.style.setProperty('--shift-x-soft', `${(x * 6).toFixed(2)}px`);
+          element.style.setProperty('--shift-y-soft', `${(y * 6).toFixed(2)}px`);
+          element.style.setProperty('--tilt-x', `${(x * 5).toFixed(2)}deg`);
+          element.style.setProperty('--tilt-y', `${(-y * 5).toFixed(2)}deg`);
+        } else if (kind === 'image') {
+          element.style.setProperty('--image-x', `${(-x * 8).toFixed(2)}px`);
+          element.style.setProperty('--image-y', `${(-y * 8).toFixed(2)}px`);
+        } else {
+          const rotation = kind === 'metric' ? 1.4 : 3.4;
+          element.style.setProperty('--card-tilt-x', `${(x * rotation).toFixed(2)}deg`);
+          element.style.setProperty('--card-tilt-y', `${(-y * rotation).toFixed(2)}deg`);
+        }
+        element.style.setProperty('--spot-x', `${((x + 1) * 50).toFixed(1)}%`);
+        element.style.setProperty('--spot-y', `${((y + 1) * 50).toFixed(1)}%`);
+        if (Math.abs(state.targetX - state.x) > .012 || Math.abs(state.targetY - state.y) > .012) {
+          state.frame = requestAnimationFrame(animate);
+        } else {
+          state.x = state.targetX;
+          state.y = state.targetY;
+          state.frame = 0;
+        }
+      };
+      element.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) element.classList.add('is-pointer-active');
+      });
       element.addEventListener('pointermove', event => {
         if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const rect = element.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width * 2 - 1;
-        const y = (event.clientY - rect.top) / rect.height * 2 - 1;
-        if (kind === 'arrival') {
-          element.style.setProperty('--shift-x', `${(-x * 8).toFixed(1)}px`);
-          element.style.setProperty('--shift-y', `${(-y * 8).toFixed(1)}px`);
-          element.style.setProperty('--shift-x-soft', `${(x * 6).toFixed(1)}px`);
-          element.style.setProperty('--shift-y-soft', `${(y * 6).toFixed(1)}px`);
-          element.style.setProperty('--tilt-x', `${(x * 5).toFixed(2)}deg`);
-          element.style.setProperty('--tilt-y', `${(-y * 5).toFixed(2)}deg`);
-        } else {
-          element.style.setProperty('--card-tilt-x', `${(x * 3).toFixed(2)}deg`);
-          element.style.setProperty('--card-tilt-y', `${(-y * 3).toFixed(2)}deg`);
-        }
+        state.targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        state.targetY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+        if (!state.frame) state.frame = requestAnimationFrame(animate);
       });
       element.addEventListener('pointerleave', () => {
-        ['--shift-x','--shift-y','--shift-x-soft','--shift-y-soft','--tilt-x','--tilt-y','--card-tilt-x','--card-tilt-y'].forEach(key => element.style.setProperty(key, '0'));
+        state.targetX = 0;
+        state.targetY = 0;
+        element.classList.remove('is-pointer-active');
+        if (!state.frame && (state.x || state.y)) state.frame = requestAnimationFrame(animate);
       });
     }
     trackPointer(document.querySelector('.arrival-visual'), 'arrival');
     worldChoices.forEach(choice => trackPointer(choice));
+    document.querySelectorAll('.lux-card:not(#webShowcaseCard), .metric-cell').forEach(card => trackPointer(card, card.classList.contains('metric-cell') ? 'metric' : 'card'));
+    document.querySelectorAll('.work-visual').forEach(visual => trackPointer(visual, 'image'));
     document.querySelector('.hero-console-anchor').addEventListener('click', event => { event.preventDefault(); document.getElementById('studio-console').scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('cliInput').focus({ preventScroll: true }); });
     const pageWipe = document.getElementById('pageWipe');
     let pageWipeTimer;
@@ -1586,7 +1639,7 @@
         return;
       }
       clearTimeout(pageWipeTimer);
-      const duration = quick ? 130 : 280;
+      const duration = quick ? 280 : 460;
       pageWipe.style.transitionDuration = `${duration}ms`;
       pageWipe.classList.remove('is-leaving');
       pageWipe.classList.add('is-active');

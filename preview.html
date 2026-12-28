@@ -467,23 +467,24 @@
     .arrival-brandline::before { content: ""; width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); }
     .arrival-status { display: inline-flex; align-items: center; gap: 9px; letter-spacing: .08em; }
     .arrival-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--status-live); }
-    .arrival-main { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); align-items: center; gap: clamp(32px,6vw,92px); padding: 54px 0 66px; }
+    .arrival-main { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(280px,.85fr); align-items: center; gap: clamp(32px,6vw,92px); padding: 34px 0 38px; }
     .arrival-copy { position: relative; z-index: 2; max-width: 790px; }
     .arrival-index { margin-bottom: 24px; color: var(--accent); font: 500 .76rem var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-    .arrival-title { max-width: 860px; font: 400 clamp(4.1rem,9.4vw,9.7rem)/.82 var(--serif); letter-spacing: -.055em; }
-    .arrival-title em { display: block; margin-left: clamp(0px,5.5vw,84px); color: var(--accent); font-weight: 400; }
+    .arrival-title { max-width: 860px; font: 400 clamp(3.8rem,7.6vw,7.8rem)/.9 var(--serif); letter-spacing: -.055em; }
+    .arrival-title em { color: var(--accent); font-weight: 400; }
     .arrival-description { max-width: 430px; margin: 30px 0 28px; color: var(--body); font-size: 1rem; line-height: 1.75; }
     .arrival-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
     .arrival-enter { min-height: 52px; display: inline-flex; align-items: center; gap: 26px; padding: 0 18px; color: #0B0C0E; background: var(--accent); border: 1px solid var(--accent); border-radius: 7px; text-decoration: none; font-size: .88rem; font-weight: 600; transition: background 260ms var(--ease), transform 260ms var(--ease); }
     .arrival-enter:hover { background: var(--accent-hover); transform: translateY(-2px); }
     .arrival-enter span { font: 1.1rem var(--mono); transition: transform 260ms var(--ease); }
     .arrival-enter:hover span { transform: translateX(4px); }
-    .arrival-quick { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .08em; text-decoration: none; border-bottom: 1px solid var(--border-strong); padding: 8px 0; transition: color 220ms var(--ease),border-color 220ms var(--ease); }
+    .arrival-quick { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .08em; background: transparent; border: 0; border-bottom: 1px solid var(--border-strong); padding: 8px 0; cursor: pointer; transition: color 220ms var(--ease),border-color 220ms var(--ease); }
     .arrival-quick:hover { color: var(--text); border-color: var(--accent); }
     .arrival-visual { position: relative; width: min(100%,560px); aspect-ratio: 1; justify-self: end; display: grid; place-items: center; }
-    .arrival-visual::before, .arrival-visual::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(214,180,124,.15); }
-    .arrival-visual::before { inset: 9%; transform: rotate(45deg); }
-    .arrival-visual::after { inset: 20%; border-color: rgba(242,239,233,.08); transform: rotate(45deg); }
+    .arrival-visual::before, .arrival-visual::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(214,180,124,.15); transition: transform 420ms var(--ease); }
+    .arrival-visual::before { inset: 9%; transform: translate3d(var(--shift-x,0px),var(--shift-y,0px),0) rotate(45deg); }
+    .arrival-visual::after { inset: 20%; border-color: rgba(242,239,233,.08); transform: translate3d(var(--shift-x-soft,0px),var(--shift-y-soft,0px),0) rotate(45deg); }
+    .arrival-tilt { position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; transform: perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); transition: transform 360ms var(--ease); }
     .arrival-glyph { width: 74%; height: 74%; overflow: visible; color: var(--accent); position: relative; z-index: 1; }
     .arrival-glyph path, .arrival-glyph rect, .arrival-glyph circle { vector-effect: non-scaling-stroke; }
     .arrival-glyph .glyph-wire { fill: none; stroke: currentColor; stroke-width: 1; opacity: .55; }
@@ -501,6 +502,24 @@
     .page-wipe.is-active { transform: scaleY(1); }
     .page-wipe.is-leaving { transform-origin: top; transform: scaleY(0); }
     body.is-quick .reveal { transition-duration: 180ms; }
+    .world-picker { position: fixed; inset: 0; z-index: 270; display: none; place-items: center; padding: 24px; background: rgba(5,6,8,.82); backdrop-filter: blur(14px); }
+    .world-picker.is-open { display: grid; }
+    body.picker-open { overflow: hidden; }
+    .world-picker-backdrop { position: absolute; inset: 0; border: 0; background: transparent; cursor: default; }
+    .world-picker-panel { width: min(100%,920px); position: relative; z-index: 1; padding: clamp(24px,5vw,52px); border: 1px solid var(--border-strong); background: linear-gradient(145deg,#15171a,#0d0f11 72%); box-shadow: 0 34px 100px rgba(0,0,0,.52); }
+    .world-picker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+    .world-picker-kicker { display: block; color: var(--accent); font: 500 .75rem var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+    .world-picker-title { font: 400 clamp(2.3rem,5vw,4rem)/1 var(--serif); letter-spacing: -.03em; }
+    .world-picker-close { width: 42px; height: 42px; flex: 0 0 42px; color: var(--text); border: 1px solid var(--border); background: transparent; font: 1.2rem var(--mono); cursor: pointer; transition: color 220ms var(--ease),border-color 220ms var(--ease),transform 220ms var(--ease); }
+    .world-picker-close:hover { color: var(--accent-hover); border-color: var(--accent-border); transform: rotate(90deg); }
+    .world-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .world-choice { min-height: 180px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 18px; text-align: left; color: var(--text); border: 1px solid var(--border); background: rgba(242,239,233,.025); cursor: pointer; transform: perspective(900px) rotateX(var(--card-tilt-y,0deg)) rotateY(var(--card-tilt-x,0deg)); transition: transform 260ms var(--ease),border-color 260ms var(--ease),background 260ms var(--ease); }
+    .world-choice:hover { border-color: var(--accent-border); background: rgba(214,180,124,.055); }
+    .world-choice-index { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .1em; }
+    .world-choice-name { font: 400 clamp(1.45rem,2.5vw,2rem)/1 var(--serif); }
+    .world-choice-type { color: var(--muted); font: 500 .75rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .world-picker-foot { margin-top: 24px; color: var(--muted); font: .78rem var(--mono); }
+    [hidden] { display: none !important; }
     @media (prefers-reduced-motion: no-preference) {
       @keyframes arrival-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
       @keyframes glyph-drift { 0%,100% { transform: rotate(-2deg) scale(.985); } 50% { transform: rotate(2deg) scale(1.015); } }
@@ -523,6 +542,11 @@
       .profile-stage { max-width: 320px; }
     }
     @media (max-width: 700px) {
+      .world-picker { padding: 12px; }
+      .world-picker-panel { padding: 22px 18px; }
+      .world-picker-head { margin-bottom: 22px; }
+      .world-grid { grid-template-columns: 1fr; gap: 8px; }
+      .world-choice { min-height: 100px; padding: 14px; }
       header { padding: 12px 14px; }
       header.scrolled { padding: 10px 12px; }
       .nav-shell { gap: 8px; padding: 0 4px; }
@@ -593,12 +617,12 @@
       .arrival-screen::after { left: 20px; right: 20px; bottom: 66px; }
       .arrival-shell { min-height: calc(100svh - 128px); }
       .arrival-masthead, .arrival-foot { font-size: .68rem; letter-spacing: .08em; }
-      .arrival-main { grid-template-columns: 1fr; gap: 4px; align-content: center; padding: 42px 0 46px; }
+      .arrival-main { grid-template-columns: 1fr; gap: 4px; align-content: center; padding: 22px 0 30px; }
       .arrival-index { margin-bottom: 18px; }
-      .arrival-title { font-size: clamp(3.5rem,14.4vw,5.6rem); line-height: .84; }
+      .arrival-title { font-size: clamp(3.5rem,12vw,5.1rem); line-height: .9; }
       .arrival-title em { margin-left: 0; }
       .arrival-description { margin: 22px 0; font-size: .94rem; }
-      .arrival-visual { width: min(74vw,320px); justify-self: center; margin: -2px 0 -22px; }
+      .arrival-visual { width: min(62vw,270px); justify-self: center; margin: -8px 0 -24px; }
       .arrival-annotation.top { right: 0; }
       .arrival-annotation.bottom { bottom: 5%; left: -4%; }
       .arrival-foot { gap: 10px; align-items: flex-end; }
@@ -626,14 +650,15 @@
       <div class="arrival-main">
         <div class="arrival-copy">
           <p class="arrival-index" data-i18n="arrival_index">A studio for screens, systems, and play</p>
-          <h1 class="arrival-title" id="arrivalTitle" data-i18n-html="arrival_title">Built to work.<br>Designed to <em>play.</em></h1>
+          <h1 class="arrival-title" id="arrivalTitle" data-i18n-html="arrival_title">Built to work.<br>Made to <em>play.</em></h1>
           <p class="arrival-description" data-i18n="arrival_copy">Independent web craft with a systems mind and a player’s curiosity. Interfaces, digital products, and game-shaped experiments.</p>
           <div class="arrival-actions">
             <a href="#top" class="arrival-enter" data-i18n="arrival_enter">Enter the studio <span aria-hidden="true">↗</span></a>
-            <a href="#work" class="arrival-quick" data-experience="quick" data-i18n="arrival_quick">Quick browse</a>
+            <button type="button" class="arrival-quick" id="worldPickerOpen" aria-haspopup="dialog" aria-controls="worldPicker" data-i18n="arrival_quick">Open project index</button>
           </div>
         </div>
         <div class="arrival-visual" aria-hidden="true">
+          <div class="arrival-tilt">
           <span class="arrival-annotation top">WEB / CODE / PLAY</span>
           <svg class="arrival-glyph" viewBox="0 0 500 500" focusable="false">
             <path class="glyph-wire" d="M250 28 440 138v224L250 472 60 362V138L250 28Z" />
@@ -643,6 +668,7 @@
             <path class="glyph-wire" d="M210 210h80v80h-80zM230 230h40v40h-40zM250 230v40m-20-20h40" />
             <circle class="glyph-core" cx="250" cy="250" r="7" />
           </svg>
+          </div>
           <span class="arrival-annotation bottom">FIG. 01 — DIGITAL WORLD</span>
         </div>
       </div>
@@ -652,6 +678,21 @@
       </div>
     </div>
   </section>
+  <div class="world-picker" id="worldPicker" hidden>
+    <button class="world-picker-backdrop" type="button" tabindex="-1" aria-label="Close project selector"></button>
+    <section class="world-picker-panel" role="dialog" aria-modal="true" aria-labelledby="worldPickerTitle">
+      <div class="world-picker-head">
+        <div><span class="world-picker-kicker" data-i18n="picker_kicker">PROJECT INDEX / 03</span><h2 class="world-picker-title" id="worldPickerTitle" data-i18n="picker_title">Choose a world.</h2></div>
+        <button type="button" class="world-picker-close" id="worldPickerClose" aria-label="Close project selector">×</button>
+      </div>
+      <div class="world-grid">
+        <button type="button" class="world-choice" data-slide="0"><span class="world-choice-index">01 / COMMUNITY</span><span class="world-choice-name">SAM Indonesia</span><span class="world-choice-type" data-i18n="picker_sam">Digital platform</span></button>
+        <button type="button" class="world-choice" data-slide="1"><span class="world-choice-index">02 / COMMERCE</span><span class="world-choice-name">KURO Roastery</span><span class="world-choice-type" data-i18n="picker_kuro">Interactive storefront</span></button>
+        <button type="button" class="world-choice" data-slide="2"><span class="world-choice-index">03 / MUSIC</span><span class="world-choice-name">Kairo Vex</span><span class="world-choice-type" data-i18n="picker_kairo">Artist experience</span></button>
+      </div>
+      <p class="world-picker-foot" data-i18n="picker_foot">Select a project to inspect the work.</p>
+    </section>
+  </div>
   <div class="scroll-line" id="scrollLine"></div>
   <div class="atmosphere" aria-hidden="true"><div class="halo halo-1"></div></div>
   <!-- Morphing Header -->
@@ -1371,7 +1412,8 @@
     const dict = {
       en: {
         nav_profile: "Overview", nav_work: "Selected Work", nav_labs: "Labs", nav_calc: "Estimator", nav_bg: "Background", nav_contact: "Contact", loop_label: "Studio loop",
-        arrival_index: "A studio for screens, systems, and play", arrival_title: "Built to work.<br>Designed to <em>play.</em>", arrival_copy: "Independent web craft with a systems mind and a player’s curiosity. Interfaces, digital products, and game-shaped experiments.", arrival_enter: "Enter the studio", arrival_quick: "Quick browse", arrival_scroll: "Scroll to explore",
+        arrival_index: "A studio for screens, systems, and play", arrival_title: "Built to work.<br>Made to <em>play.</em>", arrival_copy: "Independent web craft with a systems mind and a player’s curiosity. Interfaces, digital products, and game-shaped experiments.", arrival_enter: "Enter the studio", arrival_quick: "Open project index", arrival_scroll: "Scroll to explore",
+        picker_kicker: "PROJECT INDEX / 03", picker_title: "Choose a world.", picker_sam: "Digital platform", picker_kuro: "Interactive storefront", picker_kairo: "Artist experience", picker_foot: "Select a project to inspect the work.", picker_close: "Close project selector",
         open_kicker: "Independent Web & Visual Studio · South Tangerang", hero_title: "Websites with <em>quiet authority.</em>",
         scroll_hint: "Scroll to Explore", avail: "Available for Custom Projects",
         intro_body: "I'm <strong>Rexaldo Dhiya</strong>, the web designer and developer behind <strong>Rexdhiya</strong>. I combine Visual Communication Design (DKV) foundations with Informatics Engineering to design and build custom websites, from interface to implementation.",
@@ -1411,7 +1453,8 @@
       },
       id: {
         nav_profile: "Ringkasan", nav_work: "Karya Pilihan", nav_labs: "Eksperimen", nav_calc: "Estimasi", nav_bg: "Latar", nav_contact: "Kontak", loop_label: "Alur studio",
-        arrival_index: "Studio untuk layar, sistem, dan eksplorasi", arrival_title: "Dibuat untuk bekerja.<br>Dirancang untuk <em>bermain.</em>", arrival_copy: "Karya web independen dengan cara pikir sistem dan rasa ingin tahu seorang pemain. Antarmuka, produk digital, dan eksperimen bernuansa game.", arrival_enter: "Masuk ke studio", arrival_quick: "Jelajah cepat", arrival_scroll: "Gulir untuk menjelajah",
+        arrival_index: "Studio untuk layar, sistem, dan eksplorasi", arrival_title: "Dibuat untuk bekerja.<br>Dirancang untuk <em>bermain.</em>", arrival_copy: "Karya web independen dengan cara pikir sistem dan rasa ingin tahu seorang pemain. Antarmuka, produk digital, dan eksperimen bernuansa game.", arrival_enter: "Masuk ke studio", arrival_quick: "Pilih proyek", arrival_scroll: "Gulir untuk menjelajah",
+        picker_kicker: "INDEKS PROYEK / 03", picker_title: "Pilih sebuah dunia.", picker_sam: "Platform digital", picker_kuro: "Toko interaktif", picker_kairo: "Pengalaman artis", picker_foot: "Pilih proyek untuk melihat detail karya.", picker_close: "Tutup pemilih proyek",
         open_kicker: "Studio Web Independen · Tangerang Selatan", hero_title: "Website dengan <em>karakter tenang.</em>",
         scroll_hint: "Gulir ke Bawah", avail: "Tersedia untuk Proyek Custom",
         intro_body: "Saya <strong>Rexaldo Dhiya</strong>, desainer dan developer web di balik <strong>Rexdhiya</strong>. Saya memadukan dasar Desain Komunikasi Visual (DKV) dengan Teknik Informatika untuk merancang dan membangun website custom, dari antarmuka hingga implementasi.",
@@ -1464,10 +1507,72 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[lang][k]) el.textContent = dict[lang][k]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if (dict[lang][k]) el.innerHTML = dict[lang][k]; });
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { const k = el.getAttribute('data-i18n-alt'); if (dict[lang][k]) el.alt = dict[lang][k]; });
+      worldPickerClose.setAttribute('aria-label', dict[lang].picker_close);
+      worldPickerBackdrop.setAttribute('aria-label', dict[lang].picker_close);
       renderSlide();
       updateEstimator();
     }
     document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    const worldPicker = document.getElementById('worldPicker');
+    const worldPickerOpen = document.getElementById('worldPickerOpen');
+    const worldPickerClose = document.getElementById('worldPickerClose');
+    const worldPickerBackdrop = worldPicker.querySelector('.world-picker-backdrop');
+    const worldChoices = [...worldPicker.querySelectorAll('.world-choice')];
+    let pickerOpener = null;
+    function closeWorldPicker() {
+      worldPicker.classList.remove('is-open');
+      worldPicker.hidden = true;
+      document.body.classList.remove('picker-open');
+      if (pickerOpener) pickerOpener.focus({ preventScroll: true });
+    }
+    worldPickerOpen.addEventListener('click', () => {
+      pickerOpener = document.activeElement;
+      worldPicker.hidden = false;
+      worldPicker.classList.add('is-open');
+      document.body.classList.add('picker-open');
+      worldPickerClose.focus({ preventScroll: true });
+    });
+    worldPickerClose.addEventListener('click', closeWorldPicker);
+    worldPickerBackdrop.addEventListener('click', closeWorldPicker);
+    worldPicker.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeWorldPicker(); return; }
+      if (event.key !== 'Tab') return;
+      const focusables = [worldPickerClose, ...worldChoices];
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+    worldChoices.forEach(choice => choice.addEventListener('click', () => {
+      const targetSlide = Number(choice.dataset.slide);
+      closeWorldPicker();
+      document.body.classList.add('is-quick');
+      goSlide(targetSlide);
+      setTimeout(() => moveToSection('#work', true), 190);
+    }));
+    function trackPointer(element, kind = 'card') {
+      element.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = element.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width * 2 - 1;
+        const y = (event.clientY - rect.top) / rect.height * 2 - 1;
+        if (kind === 'arrival') {
+          element.style.setProperty('--shift-x', `${(-x * 8).toFixed(1)}px`);
+          element.style.setProperty('--shift-y', `${(-y * 8).toFixed(1)}px`);
+          element.style.setProperty('--shift-x-soft', `${(x * 6).toFixed(1)}px`);
+          element.style.setProperty('--shift-y-soft', `${(y * 6).toFixed(1)}px`);
+          element.style.setProperty('--tilt-x', `${(x * 5).toFixed(2)}deg`);
+          element.style.setProperty('--tilt-y', `${(-y * 5).toFixed(2)}deg`);
+        } else {
+          element.style.setProperty('--card-tilt-x', `${(x * 3).toFixed(2)}deg`);
+          element.style.setProperty('--card-tilt-y', `${(-y * 3).toFixed(2)}deg`);
+        }
+      });
+      element.addEventListener('pointerleave', () => {
+        ['--shift-x','--shift-y','--shift-x-soft','--shift-y-soft','--tilt-x','--tilt-y','--card-tilt-x','--card-tilt-y'].forEach(key => element.style.setProperty(key, '0'));
+      });
+    }
+    trackPointer(document.querySelector('.arrival-visual'), 'arrival');
+    worldChoices.forEach(choice => trackPointer(choice));
     document.querySelector('.hero-console-anchor').addEventListener('click', event => { event.preventDefault(); document.getElementById('studio-console').scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('cliInput').focus({ preventScroll: true }); });
     const pageWipe = document.getElementById('pageWipe');
     let pageWipeTimer;
@@ -1506,6 +1611,10 @@
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
     });
+    if (location.hash) {
+      const initialTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (initialTarget) requestAnimationFrame(() => initialTarget.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    }
     applyLang(curLang);
   </script>
 </body>

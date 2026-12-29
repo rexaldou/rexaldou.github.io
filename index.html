@@ -250,6 +250,50 @@
     .project-card-foot { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 13px; }
     .project-card-foot .tags { margin-top: 0; }
     .project-card-foot .card-actions { padding-top: 0; }
+    /* Calm project overview: three covers stay visible; one live site opens on demand. */
+    .project-atlas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: start; }
+    .project-board { grid-column: auto !important; grid-row: auto !important; min-width: 0; padding: 14px; border-radius: var(--radius-card); }
+    .project-board.is-active { grid-column: 1 / -1 !important; background: var(--surface-elevated); border-color: var(--accent-border); }
+    .project-board::after { display: none; }
+    .project-card-head { min-height: 82px; margin-bottom: 12px; }
+    .project-card-head h3 { font-size: clamp(1.3rem,2vw,1.8rem); }
+    .project-card-summary { display: none; }
+    .project-index { font-size: .72rem; }
+    .project-live { font-size: .68rem; }
+    .project-toolbar { margin: 0 0 10px; }
+    .project-board:not(.is-active) .project-toolbar { display: none; }
+    .project-mode-label { font-size: .72rem; }
+    .project-stage { height: auto; aspect-ratio: 1.48; display: flex; justify-content: center; border-radius: 6px; background: var(--surface-elevated); }
+    .project-board.is-active .project-stage { height: clamp(400px,56svh,650px); aspect-ratio: auto; }
+    .project-stage::before,.project-stage::after { display: none; }
+    .project-viewport { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+    .project-poster { position: absolute; inset: 0; overflow: hidden; }
+    .project-poster::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent,rgba(8,9,10,.9)); pointer-events: none; }
+    .project-poster img { width: 100%; height: 100%; display: block; object-fit: cover; filter: brightness(.72) saturate(.82); transition: transform 800ms var(--ease),filter 500ms var(--ease); }
+    .project-board:hover .project-poster img { transform: scale(1.025); filter: brightness(.84) saturate(.92); }
+    .project-poster-label { position: absolute; z-index: 1; left: 14px; bottom: 13px; color: var(--text); font: 500 .72rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .project-poster-label span { display: block; margin-top: 5px; color: rgba(242,239,233,.72); font-size: .68rem; letter-spacing: .04em; }
+    .project-open-trigger { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+    .project-open-trigger span { display: inline-flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid rgba(242,239,233,.24); border-radius: 8px; background: rgba(11,12,14,.78); backdrop-filter: blur(8px); font: 500 .75rem var(--sans); transition: color 220ms var(--ease),border-color 220ms var(--ease),transform 220ms var(--ease); }
+    .project-open-trigger span::after { content: "↗"; color: var(--accent); }
+    .project-open-trigger:hover span,.project-open-trigger:focus-visible span { color: var(--accent-hover); border-color: var(--accent-border); transform: translateY(-1px); }
+    .project-board.is-active .project-poster { display: none; }
+    .project-board-controls { display: none; align-items: center; justify-content: space-between; gap: 10px; }
+    .project-board.is-active .project-board-controls { display: flex; }
+    .project-board:not(.is-active) .project-live-window { display: none; }
+    .project-close { min-height: 36px; padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; font: 500 .75rem var(--sans); }
+    .project-close:hover { color: var(--accent-hover); border-color: var(--accent-border); }
+    .project-nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: -18px 0 18px; }
+    .project-nav-label { min-width: 190px; color: var(--muted); font: 500 .72rem var(--mono); letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .project-nav-label strong { display: block; margin-top: 4px; color: var(--text); font: 400 1.1rem/1.15 var(--serif); letter-spacing: 0; text-transform: none; }
+    .project-nav-arrow { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); background: var(--surface); cursor: pointer; font: 500 1rem var(--mono); transition: color 220ms var(--ease),border-color 220ms var(--ease),background 220ms var(--ease),transform 220ms var(--ease); }
+    .project-nav-arrow:hover { color: var(--accent-hover); border-color: var(--accent-border); background: var(--surface-elevated); }
+    .project-nav-arrow:active { transform: scale(.95); }
+    .project-details { margin-top: 12px; }
+    .project-board:not(.is-active) .project-details { display: none; }
+    .project-board:not(.is-active) .project-card-foot { margin-top: 10px; }
+    .project-board:not(.is-active) .project-card-foot .card-actions { display: none; }
+    .project-board.is-active .project-card-foot { margin-top: 12px; }
     .highlight-label {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: var(--radius-control);
       background: var(--accent-soft); border: 1px solid var(--accent-border); font-family: var(--mono);
@@ -417,10 +461,12 @@
     /* Responsive & Mobile Fix */
     @media (max-width: 980px) {
       .intro-grid, .works-grid, .estimator-shell, .split-grid { grid-template-columns: 1fr; }
-      .project-atlas { grid-template-columns: 1fr; }
+      .project-atlas { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .project-board[data-project="sam"], .project-board[data-project="kuro"], .project-board[data-project="epk"] { grid-column: auto; grid-row: auto; }
       .project-board[data-project="sam"] .project-stage { height: 520px; }
       .project-board[data-project="kuro"] .project-stage, .project-board[data-project="epk"] .project-stage { height: 430px; }
+      .project-board:not(.is-active) .project-stage { height: auto; }
+      .project-board.is-active .project-stage { height: clamp(400px,56svh,650px); }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
       .summary-card { position: static; }
       .profile-stage { max-width: 320px; }
@@ -444,6 +490,11 @@
       .pkg-option { flex-direction: column; align-items: flex-start; }
       .contact-card { padding: 34px 20px; }
       .project-board { padding: 16px; }
+      .project-atlas { grid-template-columns: 1fr; }
+      .project-board:not(.is-active) .project-stage { height: auto; }
+      .project-board.is-active .project-stage { height: min(62svh,520px); min-height: 340px; }
+      .project-nav { justify-content: flex-start; margin: 0 0 14px; }
+      .project-nav-label { min-width: 0; flex: 1; text-align: left; }
     }
     @media (min-width: 981px) {
       .device-switch { display: flex; }
@@ -480,8 +531,6 @@
       .process-list h3 { font-size: 1.1rem; }
       .lang-btn, .menu-btn { min-height: 40px; }
       .nav-links { border-radius: var(--radius-card); }
-      .project-board[data-project="sam"] .project-stage { height: 64svh; max-height: 520px; min-height: 360px; }
-      .project-board[data-project="kuro"] .project-stage, .project-board[data-project="epk"] .project-stage { height: 56svh; max-height: 440px; min-height: 320px; }
       .device-switch { display: none !important; }
       .sum-note, .intro-body, .ch-sub, .work-card p, .t-item p { font-size: .92rem; }
     }
@@ -562,7 +611,12 @@
         </div>
         <p class="ch-sub" data-i18n="w_sub">Explore three live projects together. Each preview stays interactive, with a full demo one click away.</p>
       </div>
-      <div class="project-atlas" id="projectAtlas" role="region" aria-label="Live project exhibition"></div>
+      <div class="project-nav" aria-label="Project navigation">
+        <span class="project-nav-label" id="projectNavLabel"><span data-i18n="project_nav_hint">Navigate live demos</span><strong data-i18n="project_nav_idle">Choose a project</strong></span>
+        <button class="project-nav-arrow" id="projectPrev" type="button" aria-label="Previous project">←</button>
+        <button class="project-nav-arrow" id="projectNext" type="button" aria-label="Next project">→</button>
+      </div>
+      <div class="project-atlas" id="projectAtlas" role="region" aria-label="Website projects"></div>
 
     </div>
   </section>
@@ -853,62 +907,68 @@
       kuro: { en: '02 / DIGITAL COMMERCE', id: '02 / DAGANG DIGITAL' },
       epk: { en: '03 / ARTIST EXPERIENCE', id: '03 / PENGALAMAN MUSISI' }
     };
+    const projectCovers = {
+      sam: { src: 'assets/sam-home.png', alt: 'SAM Indonesia mosque platform homepage' },
+      kuro: { src: 'demos/kuro/assets/hero-coffee.jpg', alt: 'Coffee product scene from the KURO Roastery storefront' },
+      epk: { src: 'demos/epk/assets/stage.jpg', alt: 'Live stage scene from the Kairo Vex artist concept' }
+    };
     const projectAtlas = document.getElementById('projectAtlas');
-    const isNarrowPreview = window.matchMedia('(max-width: 700px)').matches;
-    function buildProjectAtlas() {
-      projectAtlas.innerHTML = websites.map((project, index) => {
-        const desktopDefaultMode = project.id === 'sam' ? 'desktop' : 'mobile';
-        const defaultMode = isNarrowPreview ? 'mobile' : desktopDefaultMode;
-        return `
-          <article class="project-board reveal" data-project="${project.id}" data-default-mode="${desktopDefaultMode}" aria-labelledby="project-title-${project.id}">
-            <header class="project-card-head">
-              <div>
-                <span class="project-index" data-copy="category"></span>
-                <h3 id="project-title-${project.id}" data-copy="title"></h3>
-                <p class="project-card-summary" data-copy="summary"></p>
-              </div>
-              <span class="highlight-label" data-copy="badge"></span>
-            </header>
-            <div class="project-toolbar">
-              <span class="project-mode-label" data-ui="live"></span>
-              <div class="device-switch" role="group" data-ui-label="previewGroup">
-                <button type="button" class="dev-btn" data-project-mode="desktop" aria-pressed="false" data-ui="desktop"></button>
-                <button type="button" class="dev-btn" data-project-mode="mobile" aria-pressed="false" data-ui="mobile"></button>
-              </div>
-            </div>
-            <div class="project-stage" data-mode="${defaultMode}">
-              <div class="project-viewport"><iframe class="project-iframe" src="${project.url}" title="${project.title.en}" loading="lazy" allow="fullscreen; autoplay"></iframe></div>
-            </div>
-            <details class="project-details">
-              <summary data-ui="case"></summary>
-              <div class="project-case"><strong data-ui="challengeLabel"></strong><span data-copy="prob"></span></div>
-              <div class="project-case"><strong data-ui="executionLabel"></strong><span data-copy="solution"></span></div>
-              <div class="project-case"><strong data-ui="roleLabel"></strong><span data-copy="role"></span></div>
-            </details>
-            <footer class="project-card-foot">
-              <div class="tags" data-copy="tags"></div>
-              <div class="card-actions">
-                <a class="mini-btn gold" data-project-open href="${project.url}" target="_blank" rel="noopener noreferrer" data-ui="open"></a>
-                ${project.id === 'sam' ? '<a class="mini-btn" href="demos/sam/index.html?view=tv" target="_blank" rel="noopener noreferrer" data-ui="tv"></a>' : ''}
-              </div>
-            </footer>
-          </article>`;
-      }).join('');
+    const narrowProjectView = window.matchMedia('(max-width: 700px)');
+    const projectNavLabel = document.getElementById('projectNavLabel');
+    let activeProjectId = null;
 
-      projectAtlas.querySelectorAll('.project-board').forEach(card => {
-        setProjectMode(card, card.querySelector('.project-stage').dataset.mode);
-        const buttons = card.querySelectorAll('[data-project-mode]');
-        buttons.forEach(button => button.addEventListener('click', () => setProjectMode(card, button.dataset.projectMode)));
+    function updateProjectNav() {
+      const lang = curLang;
+      const activeIndex = websites.findIndex(project => project.id === activeProjectId);
+      const index = Math.max(0, activeIndex);
+      projectNavLabel.querySelector('[data-i18n="project_nav_hint"]').textContent = `${String(index + 1).padStart(2, '0')} / 03 · ${dict[lang].project_nav_hint}`;
+      projectNavLabel.querySelector('strong').textContent = activeProjectId ? websites[index].title[lang] : dict[lang].project_nav_idle;
+    }
+
+    function buildProjectAtlas() {
+      projectAtlas.replaceChildren(...websites.map(project => {
+        const card = document.createElement('article');
+        card.className = 'project-board reveal';
+        card.dataset.project = project.id;
+        card.dataset.previewMode = narrowProjectView.matches ? 'mobile' : 'desktop';
+        card.setAttribute('aria-labelledby', `project-title-${project.id}`);
+        card.innerHTML = `
+          <header class="project-card-head"><div><span class="project-index" data-copy="category"></span><h3 id="project-title-${project.id}" data-copy="title"></h3><p class="project-card-summary" data-copy="summary"></p></div><span class="highlight-label" data-copy="badge"></span></header>
+          <div class="project-toolbar"><span class="project-mode-label" data-ui="live"></span><div class="project-board-controls"><div class="device-switch" role="group" data-ui-label="previewGroup"><button type="button" class="dev-btn" data-project-mode="desktop" aria-pressed="false" data-ui="desktop"></button><button type="button" class="dev-btn" data-project-mode="mobile" aria-pressed="false" data-ui="mobile"></button></div><button class="project-close" type="button" data-action="close"></button></div></div>
+          <div class="project-stage"><div class="project-viewport"><iframe class="project-iframe" title="" loading="lazy" allow="fullscreen; autoplay"></iframe></div><div class="project-poster"><img data-copy="cover" alt="" loading="lazy"><span class="project-poster-label" data-copy="coverLabel"></span><button class="project-open-trigger" type="button" data-action="open" aria-expanded="false"><span data-ui="explore"></span></button></div></div>
+          <details class="project-details"><summary data-ui="case"></summary><div class="project-case"><strong data-ui="challengeLabel"></strong><span data-copy="prob"></span></div><div class="project-case"><strong data-ui="executionLabel"></strong><span data-copy="solution"></span></div><div class="project-case"><strong data-ui="roleLabel"></strong><span data-copy="role"></span></div></details>
+          <footer class="project-card-foot"><div class="tags" data-copy="tags"></div><div class="card-actions"><a class="mini-btn gold" data-project-open target="_blank" rel="noopener noreferrer" data-ui="open"></a><a class="mini-btn" data-ui="tv" href="demos/sam/index.html?view=tv" target="_blank" rel="noopener noreferrer" hidden></a></div></footer>`;
+        card.querySelector('[data-copy="cover"]').src = projectCovers[project.id].src;
+        card.querySelector('[data-copy="cover"]').alt = projectCovers[project.id].alt;
+        card.querySelector('[data-project-open]').href = project.url;
+        card.querySelector('[data-ui="tv"]').hidden = project.id !== 'sam';
+        card.querySelector('[data-action="open"]').addEventListener('click', () => activateProject(project.id));
+        card.querySelector('[data-action="close"]').addEventListener('click', () => closeProject(card));
+        card.querySelectorAll('[data-project-mode]').forEach(button => button.addEventListener('click', () => setProjectMode(card, button.dataset.projectMode)));
         if (window.ResizeObserver) new ResizeObserver(() => scaleProjectFrame(card)).observe(card.querySelector('.project-stage'));
+        return card;
+      }));
+      projectAtlas.querySelectorAll('.project-board').forEach(card => {
+        setProjectMode(card, card.dataset.previewMode);
       });
       projectAtlas.querySelectorAll('.reveal').forEach(card => revObs.observe(card));
       updateProjectAtlas(curLang);
+
+      document.getElementById('projectPrev').addEventListener('click', () => {
+        const index = websites.findIndex(project => project.id === activeProjectId);
+        activateProject(websites[(index - 1 + websites.length) % websites.length].id);
+      });
+      document.getElementById('projectNext').addEventListener('click', () => {
+        const index = websites.findIndex(project => project.id === activeProjectId);
+        activateProject(websites[(index + 1) % websites.length].id);
+      });
     }
+
     function scaleProjectFrame(card) {
       const stage = card.querySelector('.project-stage');
       const viewport = card.querySelector('.project-viewport');
       const iframe = card.querySelector('.project-iframe');
-      if (!stage.clientWidth || !stage.clientHeight) return;
+      if (!stage.clientWidth || !stage.clientHeight || !card.classList.contains('is-active')) return;
       const mobile = card.dataset.previewMode === 'mobile';
       const targetWidth = mobile ? 390 : 1280;
       const targetHeight = mobile ? 760 : 1100;
@@ -917,8 +977,9 @@
       iframe.style.height = `${targetHeight}px`;
       iframe.style.transform = `scale(${scale})`;
       viewport.style.width = `${targetWidth * scale}px`;
-      viewport.style.height = `${Math.max(1, stage.clientHeight - 20)}px`;
+      viewport.style.height = `${stage.clientHeight}px`;
     }
+
     function setProjectMode(card, mode) {
       card.dataset.previewMode = mode;
       card.querySelector('.project-stage').dataset.mode = mode;
@@ -929,6 +990,36 @@
       });
       scaleProjectFrame(card);
     }
+
+    function closeProject(card, restoreFocus = true) {
+      if (!card?.classList.contains('is-active')) return;
+      card.classList.remove('is-active');
+      card.querySelector('.project-iframe').src = 'about:blank';
+      card.querySelector('[data-action="open"]').setAttribute('aria-expanded', 'false');
+      activeProjectId = null;
+      card.querySelector('[data-ui="live"]').textContent = dict[curLang].project_idle;
+      if (restoreFocus) card.querySelector('[data-action="open"]').focus({ preventScroll: true });
+      updateProjectNav();
+    }
+
+    function activateProject(projectId) {
+      if (activeProjectId === projectId) return;
+      if (activeProjectId) closeProject(projectAtlas.querySelector(`[data-project="${activeProjectId}"]`), false);
+      const card = projectAtlas.querySelector(`[data-project="${projectId}"]`);
+      const project = websites.find(item => item.id === projectId);
+      if (!card || !project) return;
+      activeProjectId = projectId;
+      card.classList.add('is-active');
+      card.querySelector('[data-action="open"]').setAttribute('aria-expanded', 'true');
+      card.querySelector('[data-ui="live"]').textContent = dict[curLang].project_active;
+      card.querySelector('.project-iframe').src = project.url;
+      requestAnimationFrame(() => {
+        scaleProjectFrame(card);
+        card.querySelector('[data-action="close"]').focus({ preventScroll: true });
+      });
+      updateProjectNav();
+    }
+
     function updateProjectAtlas(lang) {
       if (!projectAtlas.children.length) return;
       const ui = dict[lang];
@@ -938,12 +1029,13 @@
         card.querySelector('[data-copy="title"]').textContent = project.title[lang];
         card.querySelector('[data-copy="summary"]').textContent = project.sol[lang];
         card.querySelector('[data-copy="badge"]').textContent = project.badge[lang];
+        card.querySelector('[data-copy="coverLabel"]').replaceChildren(document.createTextNode(projectCategories[project.id][lang].replace(/^0\d\s\/\s/, '')), Object.assign(document.createElement('span'), { textContent: project.badge[lang] }));
         card.querySelector('[data-copy="prob"]').textContent = project.prob[lang];
         card.querySelector('[data-copy="solution"]').textContent = project.sol[lang];
         card.querySelector('[data-copy="role"]').textContent = project.role[lang];
         const tags = card.querySelector('[data-copy="tags"]');
         tags.replaceChildren(...project.tags.map(text => { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = text; return tag; }));
-        card.querySelector('[data-ui="live"]').textContent = ui.project_live;
+        card.querySelector('[data-ui="live"]').textContent = card.classList.contains('is-active') ? ui.project_active : ui.project_idle;
         card.querySelector('[data-ui="desktop"]').textContent = ui.project_desktop;
         card.querySelector('[data-ui="mobile"]').textContent = ui.project_mobile;
         card.querySelector('[data-ui="case"]').textContent = ui.project_case;
@@ -951,20 +1043,32 @@
         card.querySelector('[data-ui="executionLabel"]').textContent = ui.lbl_sol;
         card.querySelector('[data-ui="roleLabel"]').textContent = ui.lbl_role;
         card.querySelector('[data-project-open]').textContent = ui.project_open;
+        card.querySelector('[data-action="open"] span').textContent = ui.project_explore;
+        card.querySelector('[data-action="close"]').textContent = ui.project_close;
         const tvLink = card.querySelector('[data-ui="tv"]');
         if (tvLink) tvLink.textContent = ui.project_tv;
         card.querySelector('[data-ui-label="previewGroup"]').setAttribute('aria-label', `${ui.project_preview}: ${project.title[lang]}`);
         card.querySelector('.project-iframe').title = `${ui.project_preview}: ${project.title[lang]}`;
+        card.querySelector('[data-action="open"]').setAttribute('aria-label', `${ui.project_explore}: ${project.title[lang]}`);
+        card.querySelector('[data-action="open"]').setAttribute('aria-expanded', String(card.classList.contains('is-active')));
       });
+      document.getElementById('projectPrev').setAttribute('aria-label', ui.project_nav_prev);
+      document.getElementById('projectNext').setAttribute('aria-label', ui.project_nav_next);
+      projectAtlas.setAttribute('aria-label', ui.project_atlas);
+      updateProjectNav();
     }
+
     function syncProjectPreviews() {
-      const narrow = window.matchMedia('(max-width: 700px)').matches;
-      projectAtlas.querySelectorAll('.project-board').forEach(card => {
-        const nextMode = narrow ? 'mobile' : card.dataset.defaultMode;
-        if (nextMode !== card.dataset.previewMode) setProjectMode(card, nextMode);
-        else scaleProjectFrame(card);
-      });
+      if (!activeProjectId) return;
+      const card = projectAtlas.querySelector(`[data-project="${activeProjectId}"]`);
+      const mobile = narrowProjectView.matches;
+      if (card.dataset.previewMode !== (mobile ? 'mobile' : 'desktop')) setProjectMode(card, mobile ? 'mobile' : 'desktop');
+      else scaleProjectFrame(card);
     }
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !activeProjectId || document.getElementById('lightbox').classList.contains('open') || worldPicker.classList.contains('is-open')) return;
+      closeProject(projectAtlas.querySelector(`[data-project="${activeProjectId}"]`));
+    });
     // 4. SIGINT Switcher & Lightbox
     let curSigintSrc = 'assets/sigint-terminal.png';
     function swapSigint() {
@@ -1116,9 +1220,9 @@
         m1_title: "Custom Systems", m1: "Tailored, not templated", m2_title: "Fast by Design", m2: "Lean frontend choices", m3: "Design + Engineering",
         cta_work: "Explore Selected Work", cta_contact: "Start a Project", cta_est: "Quote Calculator", prof_tag: "Founder & Web Specialist",
         w_kicker: "01 / Selected Work", w_title: "Websites Built to <em>Convert.</em>",
-        w_sub: "Explore three live projects together. Each preview stays interactive, with a full demo one click away.",
+        w_sub: "Three projects stay in view. Use the arrows or open a card to explore one live demo at a time.",
         live_int: "Interactive Live Preview (Scroll & Click)", expand_lbl: "Expand ⤢",
-        project_live: "LIVE / INTERACTIVE", project_desktop: "Desktop", project_mobile: "Mobile", project_case: "Case notes", project_preview: "Live preview", project_open: "Open full demo ↗", project_tv: "Open TV mode ↗", project_atlas: "Live project exhibition",
+        project_live: "LIVE / INTERACTIVE", project_idle: "LIVE / ON REQUEST", project_active: "LIVE / ACTIVE", project_explore: "Explore live demo", project_close: "Close live preview", project_nav_hint: "Navigate live demos", project_nav_idle: "Choose a project", project_nav_prev: "Previous project", project_nav_next: "Next project", project_desktop: "Desktop", project_mobile: "Mobile", project_case: "Case notes", project_preview: "Live preview", project_open: "Open full demo ↗", project_tv: "Open TV mode ↗", project_atlas: "Selected website projects",
         lbl_chal: "Challenge:", lbl_sol: "Execution:", lbl_role: "Role:",
         labs_kicker: "02 / Labs & Technical R&D", labs_title: "Experiments with <em>purpose.</em>", labs_sub: "Independent builds and visual exploration that strengthen the work behind the studio.",
         console_link: "> console",
@@ -1156,9 +1260,9 @@
         m1_title: "Sistem Custom", m1: "Dirancang, bukan template", m2_title: "Ringan Sejak Desain", m2: "Pilihan frontend efisien", m3: "Desain + Engineering",
         cta_work: "Jelajahi Karya Pilihan", cta_contact: "Mulai Proyek", cta_est: "Lihat Estimasi", prof_tag: "Founder & Spesialis Web",
         w_kicker: "01 / Karya Pilihan", w_title: "Website yang <em>Menjual &amp; Berkelas.</em>",
-        w_sub: "Jelajahi tiga proyek live sekaligus. Setiap preview tetap interaktif, dengan demo penuh satu klik saja.",
+        w_sub: "Tiga proyek tetap terlihat. Pakai panah atau buka kartu untuk menjelajahi satu demo live.",
         live_int: "Live Preview Interaktif (Bisa Scroll & Klik)", expand_lbl: "Perbesar ⤢",
-        project_live: "LIVE / INTERAKTIF", project_desktop: "Desktop", project_mobile: "Mobile", project_case: "Catatan proyek", project_preview: "Preview live", project_open: "Buka demo penuh ↗", project_tv: "Buka mode TV ↗", project_atlas: "Pameran proyek live",
+        project_live: "LIVE / INTERAKTIF", project_idle: "LIVE / SIAP DIBUKA", project_active: "LIVE / AKTIF", project_explore: "Jelajahi demo live", project_close: "Tutup preview live", project_nav_hint: "Navigasi demo live", project_nav_idle: "Pilih proyek", project_nav_prev: "Proyek sebelumnya", project_nav_next: "Proyek berikutnya", project_desktop: "Desktop", project_mobile: "Mobile", project_case: "Catatan proyek", project_preview: "Preview live", project_open: "Buka demo penuh ↗", project_tv: "Buka mode TV ↗", project_atlas: "Proyek website pilihan",
         lbl_chal: "Tantangan:", lbl_sol: "Eksekusi:", lbl_role: "Peran:",
         labs_kicker: "02 / Eksperimen dan R&D Teknis", labs_title: "Eksplorasi yang <em>punya tujuan.</em>", labs_sub: "Proyek mandiri dan eksplorasi visual yang memperkuat proses kreatif studio.",
         console_link: "> konsol",

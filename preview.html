@@ -210,105 +210,60 @@
     .ch-title em { font-family: var(--serif); font-weight: 400; color: var(--accent); font-size: 1.12em; }
     .ch-sub { color: var(--body); max-width: 430px; font-size: 0.92rem; font-weight: 400; }
 
-    /* MAIN PRODUCT: Website Showcase Carousel Controls */
-    .carousel-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 14px; margin-bottom: 18px; padding: 12px 0;
-      border-block: 1px solid var(--border);
-    }
-    .carousel-meta { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
-    .carousel-counter { color: var(--accent); font-weight: 600; letter-spacing: 0.1em; }
-    .carousel-dots { display: flex; gap: 7px; }
-
-    .carousel-arrows { display: flex; align-items: center; gap: 10px; }
-    .arrow-btn {
-      width: 44px; height: 44px; border-radius: var(--radius-control); border: 1px solid var(--border-strong);
-      background: var(--surface); color: var(--text); font-size: 1.1rem;
-      display: grid; place-items: center; cursor: pointer; transition: transform 220ms var(--ease), border-color 220ms var(--ease), color 220ms var(--ease);
-    }
-    .arrow-btn:hover { border-color: var(--accent-border); color: var(--accent-hover); background: var(--surface-elevated); }
-    .arrow-btn:active { transform: scale(.95); }
-
-    /* Flagship Website Showcase Frame */
-    .flagship {
-      display: grid; grid-template-columns: 1.24fr 0.76fr;
-      margin-bottom: 56px; border-color: rgba(214, 180, 124, 0.34);
-      transition: border-color 320ms var(--ease);
-    }
-    .flagship-stage, .flagship-body { transition: opacity 320ms var(--ease), transform 420ms var(--ease); }
-    .flagship.is-switching .flagship-stage, .flagship.is-switching .flagship-body { opacity: 0.38; transform: translateY(5px); }
-    .flagship-stage {
-      padding: 20px; background: var(--surface-elevated); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .stage-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab-btn, .dev-btn {
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      font-family: var(--mono); font-size: 0.75rem; padding: 5px 11px; border-radius: var(--radius-control); min-height: 36px; cursor: pointer; transition: color 220ms var(--ease), background 220ms var(--ease), border-color 220ms var(--ease);
-    }
-    .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #080809; border-color: var(--accent); font-weight: 600; }
-    .live-pill {
-      display: none; align-items: center; gap: 7px; font-family: var(--mono); font-size: 0.75rem;
-      color: var(--accent); padding: 6px 11px; border-radius: var(--radius-control); min-height: 36px;
-      background: var(--accent-soft); border: 1px solid rgba(214, 180, 124, 0.34);
-    }
-    .device-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 3px; }
-    .dev-btn { border: none; padding: 4px 10px; }
-    .dev-btn.active { background: var(--text); color: #080809; font-weight: 600; }
-
-    .device-canvas {
-      min-height: 360px; border-radius: 8px;
-      background-color: #0a0a0d;
-      background-image: radial-gradient(circle at 50% 0%, rgba(214, 180, 124, 0.075), transparent 62%), linear-gradient(rgba(242, 239, 233, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 239, 233, .025) 1px, transparent 1px);
-      background-size: auto, 36px 36px, 36px 36px;
-      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      padding: 16px; position: relative; overflow: hidden;
-    }
-    .device-canvas::before, .device-canvas::after { content: ""; position: absolute; z-index: 4; width: 18px; height: 18px; border-color: var(--accent); opacity: .72; pointer-events: none; transition: width 320ms var(--ease), height 320ms var(--ease), opacity 320ms var(--ease); }
-    .device-canvas::before { top: 8px; left: 8px; border-top: 1px solid; border-left: 1px solid; }
-    .device-canvas::after { right: 8px; bottom: 8px; border-right: 1px solid; border-bottom: 1px solid; }
-    .flagship-stage:hover .device-canvas::before, .flagship-stage:hover .device-canvas::after { width: 26px; height: 26px; opacity: 1; }
-    .device-frame {
-      width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; border: 1px solid var(--border-strong);
-      background: #0d0d11; overflow: hidden; position: relative;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.72);
-      transition: width 0.55s var(--ease), aspect-ratio 0.55s var(--ease), border-radius 0.55s var(--ease);
-    }
-    .device-frame.mobile-mode {
-      width: 225px; aspect-ratio: 9 / 17.5; border-radius: 28px; border: 4px solid #24242b;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(214, 180, 124, 0.3);
-    }
-    .device-frame img {
-      width: 100%; height: 100%; object-fit: cover; object-position: top center;
-      display: block; cursor: zoom-in; transition: opacity 0.3s ease;
-    }
-    .live-iframe {
-      position: absolute; top: 0; left: 0; border: none; transform-origin: top left;
-      background: #070709; display: none;
-    }
-    .expand-pill {
-      display: inline-flex; align-items: center;
-      min-height: 36px; position: absolute; right: 12px; bottom: 12px; padding: 5px 11px; border-radius: var(--radius-control);
-      background: rgba(9, 9, 11, 0.84); backdrop-filter: blur(8px); border: 1px solid var(--border-strong);
-      font-family: var(--mono); font-size: 0.75rem; color: var(--text); pointer-events: none; z-index: 5;
-    }
-
-    .preview-image-trigger { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
-    .preview-image-trigger img { object-fit: contain; }
-    .preview-fallback { min-height: 180px; display: grid; place-items: center; padding: 20px; color: var(--muted); font: .75rem var(--mono); text-align: center; }
-
-    .flagship-body { padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    /* Project gallery: quiet covers first, one live demo at a time. */
+    .project-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; align-items: start; }
+    .project-nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: -18px 0 18px; }
+    .project-nav-label { min-width: 190px; color: var(--muted); font: 500 .72rem var(--mono); letter-spacing: .08em; text-align: right; text-transform: uppercase; }
+    .project-nav-label strong { display: block; margin-top: 4px; color: var(--text); font: 400 1.1rem/1.15 var(--serif); letter-spacing: 0; text-transform: none; }
+    .project-nav-arrow { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border-strong); border-radius: 8px; color: var(--text); background: var(--surface); cursor: pointer; font: 500 1rem var(--mono); transition: color 220ms var(--ease),border-color 220ms var(--ease),background 220ms var(--ease),transform 220ms var(--ease); }
+    .project-nav-arrow:hover { color: var(--accent-hover); border-color: var(--accent-border); background: var(--surface-elevated); }
+    .project-nav-arrow:active { transform: scale(.95); }
+    .project-card { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); transition: border-color 360ms var(--ease),background 360ms var(--ease),transform 520ms cubic-bezier(.16,1,.3,1); }
+    .project-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .project-card.is-active { grid-column: 1/-1; border-color: var(--accent-border); background: var(--surface-elevated); transform: none; }
+    .project-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 74px; margin-bottom: 12px; }
+    .project-card-head > div { min-width: 0; }
+    .project-index { display: block; margin-bottom: 7px; color: var(--accent); font: 500 .68rem var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .project-card h3 { font: 400 clamp(1.3rem,2vw,1.85rem)/1.08 var(--serif); letter-spacing: -.018em; }
+    .project-live-state { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-top: 1px; color: var(--muted); font: 500 .65rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .project-live-state::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--status-live); }
+    .project-poster { min-height: 0; aspect-ratio: 1.5; position: relative; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface-elevated); isolation: isolate; }
+    .project-poster::after { content: ""; position: absolute; inset: 35% 0 0; z-index: 1; background: linear-gradient(transparent,rgba(8,9,10,.9)); pointer-events: none; }
+    .project-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72) saturate(.82); transition: transform 900ms cubic-bezier(.16,1,.3,1),filter 700ms var(--ease); }
+    .project-card:hover .project-poster img { transform: scale(1.025); filter: brightness(.84) saturate(.92); }
+    .project-poster-label { position: absolute; z-index: 2; left: 14px; bottom: 13px; color: var(--text); font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .project-poster-label span { display: block; margin-top: 5px; color: rgba(242,239,233,.68); font-size: .62rem; letter-spacing: .06em; }
+    .project-poster-open { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 12px; border: 0; color: var(--text); background: transparent; cursor: pointer; }
+    .project-poster-open span { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid rgba(242,239,233,.25); border-radius: 7px; background: rgba(11,12,14,.75); backdrop-filter: blur(8px); font: 500 .68rem var(--mono); letter-spacing: .04em; transition: color 240ms var(--ease),border-color 240ms var(--ease),background 240ms var(--ease),transform 360ms var(--ease); }
+    .project-poster-open span::after { content: "↗"; color: var(--accent); font-size: .9rem; }
+    .project-poster-open:hover span,.project-poster-open:focus-visible span { color: var(--accent-hover); border-color: var(--accent-border); background: rgba(11,12,14,.92); transform: translateY(-2px); }
+    .project-card.is-active .project-poster { display: none; }
+    .project-card-controls { display: none; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 10px; }
+    .project-card.is-active .project-card-controls { display: flex; }
+    .project-device-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); }
+    .project-device-btn,.project-close { min-height: 34px; padding: 6px 10px; border: 0; border-radius: 5px; color: var(--muted); background: transparent; font: 500 .68rem var(--mono); cursor: pointer; transition: color 220ms var(--ease),background 220ms var(--ease),border-color 220ms var(--ease); }
+    .project-device-btn.active { color: var(--text); background: var(--surface-elevated); }
+    .project-close { border: 1px solid var(--border); }
+    .project-close:hover { color: var(--accent-hover); border-color: var(--accent-border); }
+    .project-live-window { display: none; height: 56svh; min-height: 390px; max-height: 650px; position: relative; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 6px; background: #090a0c; }
+    .project-card.is-active .project-live-window { display: block; animation: project-open 480ms cubic-bezier(.16,1,.3,1) both; }
+    @keyframes project-open { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
+    .project-live-window iframe { display: block; position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; background: #08090b; }
+    .project-description { min-height: 42px; margin: 12px 0 0; color: var(--body); font-size: .82rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .project-card.is-active .project-description { max-width: 76ch; }
+    .project-card-bottom { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .project-card-bottom .tags { margin-top: 0; }
+    .project-card-bottom .card-actions { padding-top: 0; }
+    .project-notes { margin-top: 13px; border-top: 1px solid var(--border); color: var(--body); }
+    .project-notes summary { width: fit-content; padding: 10px 0 2px; color: var(--muted); font: 500 .68rem var(--mono); cursor: pointer; }
+    .project-notes[open] summary { color: var(--accent-hover); }
+    .project-notes p { margin-top: 9px; font-size: .78rem; line-height: 1.5; }
     .highlight-label {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: var(--radius-control);
       background: var(--accent-soft); border: 1px solid var(--accent-border); font-family: var(--mono);
       font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
     }
     .highlight-label svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .flagship-body h3 { font-family: var(--display); font-size: 1.58rem; line-height: 1.18; margin-bottom: 14px; }
-    .case-list { list-style: none; display: flex; flex-direction: column; gap: 0; font-size: 0.92rem; color: var(--body); font-weight: 400; }
-    .case-list li { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
-    .case-list strong { color: var(--muted); font: 500 0.75rem/1.55 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 
     /* SUB-PRODUCTS (3-Column Engineering & Visual Grid) */
     .sub-divider {
@@ -625,8 +580,7 @@
       .works-expo { margin-top: 20px; }
       .expo-progress-track, #expoCount { display: none; }
       .works-grid { grid-template-columns: 1fr; }
-      .intro-grid, .flagship, .works-grid, .estimator-shell, .split-grid { grid-template-columns: 1fr; }
-      .flagship-stage { background: var(--surface-elevated); border-right: none; border-bottom: 1px solid var(--border); }
+      .intro-grid, .works-grid, .estimator-shell, .split-grid { grid-template-columns: 1fr; }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
       .summary-card { position: static; }
       .profile-stage { max-width: 320px; }
@@ -665,7 +619,7 @@
       body.mobile-menu-open { overflow: hidden; }
       .pkg-option { flex-direction: column; align-items: flex-start; }
       .contact-card { padding: 34px 20px; }
-      .device-canvas { min-height: 260px; padding: 10px; }
+      .project-card { padding: 12px; }
     }
     @media (min-width: 981px) {
       .device-switch { display: flex; }
@@ -676,6 +630,8 @@
       .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, .72fr); gap: 32px; }
       .hero-title { font-size: clamp(3rem, 7.5vw, 5rem); }
       .hero-proof { grid-template-columns: 1fr; gap: 8px; }
+      .project-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .project-card.is-active { grid-column: 1/-1; }
     }
     @media (max-width: 700px) {
       .opening-stage { padding: 112px 0 52px; }
@@ -702,10 +658,14 @@
       .process-list h3 { font-size: 1.1rem; }
       .lang-btn, .menu-btn { min-height: 40px; }
       .nav-links { border-radius: var(--radius-card); }
-      .flagship { grid-template-columns: 1fr; }
-      .device-switch { display: none !important; }
-      .live-pill { max-width: 100%; }
-      .device-frame { min-height: 205px; }
+      .project-gallery { grid-template-columns: 1fr; gap: 12px; }
+      .project-nav { justify-content: flex-start; margin: 0 0 14px; }
+      .project-nav-label { min-width: 0; flex: 1; text-align: left; }
+      .project-card-head { min-height: 0; }
+      .project-card.is-active { grid-column: 1; }
+      .project-live-window { height: 62svh; min-height: 360px; }
+      .project-card-bottom { align-items: flex-start; }
+      .project-device-btn[data-mode="desktop"] { display: none; }
       .sum-note, .intro-body, .ch-sub, .work-card p, .t-item p { font-size: .92rem; }
     }
     @media (max-width: 980px) {
@@ -733,7 +693,6 @@
       .arrival-scroll::before { width: 14px; flex: 0 0 14px; }
       .arrival-actions { gap: 12px 16px; }
       .arrival-enter { min-height: 48px; }
-      .case-list li { grid-template-columns: 70px minmax(0,1fr); gap: 9px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -870,77 +829,15 @@
           <span class="ch-kicker" data-i18n="w_kicker">01 / Selected Work</span>
           <h2 class="ch-title" data-i18n-html="w_title">Websites Built to <em>Convert.</em></h2>
         </div>
-        <p class="ch-sub" data-i18n="w_sub">Use the arrows to cycle through featured websites—test Desktop/Mobile layouts or interact directly with live demos.</p>
+        <p class="ch-sub" data-i18n="w_sub">Three projects in one calm overview. Open a live demo when you want to explore it.</p>
       </div>
 
-      <!-- Carousel Navigation Bar -->
-      <div class="carousel-bar reveal">
-        <div class="carousel-meta">
-          <span class="carousel-counter" id="slideCounter">WEBSITE 01 / 03</span>
-          <div class="carousel-dots" id="slideDots">
-            <button type="button" class="c-dot-btn active" onclick="goSlide(0)" aria-label="Website 1"></button>
-            <button type="button" class="c-dot-btn" onclick="goSlide(1)" aria-label="Website 2"></button>
-            <button type="button" class="c-dot-btn" onclick="goSlide(2)" aria-label="Website 3"></button>
-          </div>
-        </div>
-
-        <div class="carousel-arrows">
-          <button type="button" class="arrow-btn" id="prevWeb" aria-label="Previous Website">&larr;</button>
-          <button type="button" class="arrow-btn" id="nextWeb" aria-label="Next Website">&rarr;</button>
-        </div>
+      <div class="project-nav" aria-label="Project navigation">
+        <span class="project-nav-label" id="projectNavLabel"><span data-i18n="project_nav_hint">Navigate live demos</span><strong data-i18n="project_nav_idle">Choose a project</strong></span>
+        <button class="project-nav-arrow" id="projectPrev" type="button" aria-label="Previous project">←</button>
+        <button class="project-nav-arrow" id="projectNext" type="button" aria-label="Next project">→</button>
       </div>
-
-      <!-- Main Website Showcase Card -->
-      <article class="lux-card flagship reveal" id="webShowcaseCard">
-        <div class="flagship-stage">
-          <div class="stage-toolbar">
-            <!-- SAM Screen Tabs (visible on slide 0) -->
-            <div class="tabs" id="samTabs">
-              <button type="button" class="tab-btn active" data-src="assets/sam-home.png" data-cap="SAM Indonesia — Live Prayer & Hero">Home</button>
-              <button type="button" class="tab-btn" data-src="assets/sam-program.png" data-cap="SAM Indonesia — Dark Fundraising Hub">Fundraising</button>
-              <button type="button" class="tab-btn" data-src="assets/sam-quran.png" data-cap="SAM Indonesia — Digital Qur'an & Hadith">Pustaka</button>
-              <button type="button" class="tab-btn" data-src="assets/sam-tv.png" data-cap="SAM Indonesia — Full-Screen Mosque TV Mode">TV Mode</button>
-            </div>
-
-            <!-- Live Iframe Indicator (visible on slides 1 & 2) -->
-            <div class="live-pill" id="livePill"><span class="status-dot"></span><span data-i18n="live_int">Interactive Live Preview (Scroll &amp; Click)</span></div>
-
-            <div class="device-switch" role="group" aria-label="Viewport preview mode">
-              <button type="button" class="dev-btn active" id="btnDesktop" aria-pressed="true">Desktop</button>
-              <button type="button" class="dev-btn" id="btnMobile" aria-pressed="false">Mobile</button>
-            </div>
-          </div>
-
-          <div class="device-canvas">
-          <div class="device-frame" id="webFrame">
-              <button type="button" class="preview-image-trigger" id="samPreviewTrigger" aria-label="Open SAM screenshot in full screen" onclick="openLightbox(curSamSrc, curSamCap)">
-                <img id="samImg" src="assets/sam-home.png" alt="SAM Indonesia mosque portal home page preview" onerror="this.hidden=true; document.getElementById('previewFallback').hidden=false;" />
-              </button>
-              <span class="preview-fallback" id="previewFallback" hidden>Screenshot preview unavailable</span>
-              <iframe id="liveIframe" class="live-iframe" title="Interactive Website Preview" allow="fullscreen"></iframe>
-              <span class="expand-pill" id="expandPill" data-i18n="expand_lbl">Expand ⤢</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flagship-body">
-          <div>
-            <span class="highlight-label" id="webBadge">Flagship Client Portal</span>
-            <h3 id="webTitle">SAM Indonesia — Mosque Ecosystem Super-Portal</h3>
-            <ul class="case-list">
-              <li><strong data-i18n="lbl_chal">Challenge:</strong> <span id="webProb"></span></li>
-              <li><strong data-i18n="lbl_sol">Execution:</strong> <span id="webSol"></span></li>
-              <li><strong data-i18n="lbl_role">Role:</strong> <span id="webRole"></span></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="tags" id="webTags" style="margin-bottom: 14px;"></div>
-            <div class="card-actions" id="webActions"></div>
-          </div>
-        </div>
-      </article>
-
+      <div class="project-gallery reveal" id="projectGallery" role="region" aria-label="Website projects"></div>
     </div>
   </section>
 
@@ -1228,153 +1125,199 @@
       }
     ];
 
-    let curSlide = 0;
-    let isMobilePreview = window.matchMedia('(max-width: 700px)').matches;
-    let curSamSrc = 'assets/sam-home.png';
-    let curSamCap = 'SAM Indonesia — Live Prayer & Hero';
+    const projectGallery = document.getElementById('projectGallery');
+    const projectCovers = {
+      sam: { src: 'assets/sam-home.png', alt: 'SAM Indonesia mosque platform homepage', label: { en: 'COMMUNITY / PLATFORM', id: 'KOMUNITAS / PLATFORM' } },
+      kuro: { src: 'demos/kuro/assets/hero-coffee.jpg', alt: 'Coffee product scene from the KURO Roastery storefront', label: { en: 'ROASTERY / COMMERCE', id: 'ROASTERY / DAGANG' } },
+      epk: { src: 'demos/epk/assets/stage.jpg', alt: 'Live stage scene from the Kairo Vex artist concept', label: { en: 'ARTIST / EXPERIENCE', id: 'MUSISI / PENGALAMAN' } }
+    };
+    let activeProjectId = null;
+    const narrowProjectView = window.matchMedia('(max-width: 700px)');
+    const projectNavLabel = document.getElementById('projectNavLabel');
 
-    const webFrame = document.getElementById('webFrame');
-    const samImg = document.getElementById('samImg');
-    const liveIframe = document.getElementById('liveIframe');
-    const samTabs = document.getElementById('samTabs');
-    const livePill = document.getElementById('livePill');
-    const expandPill = document.getElementById('expandPill');
-    const deviceSwitch = document.querySelector('.device-switch');
-    const btnDesktop = document.getElementById('btnDesktop');
-    const btnMobile = document.getElementById('btnMobile');
-
-    function scaleIframe() {
-      if (websites[curSlide].type !== 'iframe') return;
-      const targetW = isMobilePreview ? 390 : 1280;
-      const targetH = isMobilePreview ? 760 : 720;
-      const scale = webFrame.clientWidth / targetW;
-      liveIframe.style.width = targetW + 'px';
-      liveIframe.style.height = targetH + 'px';
-      liveIframe.style.transform = `scale(${scale})`;
-    }
-
-    if (window.ResizeObserver) {
-      new ResizeObserver(scaleIframe).observe(webFrame);
-    }
-    window.addEventListener('resize', () => {
-      const shouldUseMobile = window.matchMedia('(max-width: 700px)').matches;
-      if (shouldUseMobile !== isMobilePreview) {
-        isMobilePreview = shouldUseMobile;
-        if (websites[curSlide].type === 'iframe') renderSlide();
-      } else scaleIframe();
-    });
-
-    function renderSlide() {
-      const w = websites[curSlide];
+    function updateProjectNav() {
       const lang = curLang;
-      document.getElementById('slideCounter').textContent = `WEBSITE 0${curSlide + 1} / 0${websites.length}`;
-      document.querySelectorAll('#slideDots .c-dot-btn').forEach((d, i) => d.classList.toggle('active', i === curSlide));
-
-      const badge = document.getElementById('webBadge');
-      const mark = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      mark.setAttribute('viewBox', '0 0 16 16'); mark.setAttribute('aria-hidden', 'true');
-      mark.innerHTML = '<path d="m8 1.5 1.9 4.1 4.5.5-3.3 3.1.9 4.5L8 11.4l-4 2.3.8-4.5L1.5 6.1 6 5.6 8 1.5Z"/>';
-      badge.replaceChildren(mark, document.createTextNode(w.badge[lang]));
-      document.getElementById('webTitle').textContent = w.title[lang];
-      document.getElementById('webProb').textContent = w.prob[lang];
-      document.getElementById('webSol').textContent = w.sol[lang];
-      document.getElementById('webRole').textContent = w.role[lang];
-      document.getElementById('webTags').innerHTML = w.tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-      if (w.type === 'screens') {
-        deviceSwitch.style.display = 'none';
-        webFrame.classList.remove('mobile-mode');
-        document.getElementById('samPreviewTrigger').hidden = false;
-        samTabs.style.display = 'flex';
-        livePill.style.display = 'none';
-        samImg.style.display = 'block';
-        expandPill.style.display = 'inline-flex';
-        liveIframe.style.display = 'none';
-        document.getElementById('webActions').innerHTML = `
-          <button type="button" class="mini-btn gold" onclick="openLightbox(curSamSrc, curSamCap)">${lang === 'id' ? 'Lihat Layar Penuh ⤢' : 'Inspect Full Screen ⤢'}</button>
-          <a href="demos/sam/index.html" target="_blank" rel="noopener noreferrer" class="mini-btn">${lang === 'id' ? 'Buka Demo SAM ↗' : 'Open SAM Demo ↗'}</a>
-          <a href="demos/sam/index.html?view=tv" target="_blank" rel="noopener noreferrer" class="mini-btn">${lang === 'id' ? 'Mode TV ↗' : 'TV Mode ↗'}</a>
-        `;
-      } else {
-        deviceSwitch.style.display = 'flex';
-        webFrame.classList.toggle('mobile-mode', isMobilePreview);
-        btnMobile.classList.toggle('active', isMobilePreview);
-        btnMobile.setAttribute('aria-pressed', String(isMobilePreview));
-        btnDesktop.classList.toggle('active', !isMobilePreview);
-        btnDesktop.setAttribute('aria-pressed', String(!isMobilePreview));
-        document.getElementById('samPreviewTrigger').hidden = true;
-        samTabs.style.display = 'none';
-        livePill.style.display = 'inline-flex';
-        samImg.style.display = 'none';
-        expandPill.style.display = 'none';
-        liveIframe.style.display = 'block';
-        if (liveIframe.getAttribute('src') !== w.url) liveIframe.setAttribute('src', w.url);
-        requestAnimationFrame(scaleIframe);
-        document.getElementById('webActions').innerHTML = `
-          <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="mini-btn gold">${lang === 'id' ? 'Buka Live Demo Penuh ↗' : 'Open Full Live Demo ↗'}</a>
-        `;
-      }
-      if (w.id === 'sam') {
-        const tvLink = document.createElement('a');
-        tvLink.href = `${w.url}?view=tv`;
-        tvLink.target = '_blank';
-        tvLink.rel = 'noopener noreferrer';
-        tvLink.className = 'mini-btn';
-        tvLink.textContent = lang === 'id' ? 'Buka TV Mode ↗' : 'Open TV Mode ↗';
-        document.getElementById('webActions').append(tvLink);
-      }
+      const index = Math.max(0, websites.findIndex(project => project.id === activeProjectId));
+      const project = websites[index];
+      projectNavLabel.querySelector('[data-i18n="project_nav_hint"]').textContent = `${String(index + 1).padStart(2, '0')} / 03 · ${dict[lang].project_nav_hint}`;
+      projectNavLabel.querySelector('strong').textContent = activeProjectId ? project.title[lang] : dict[lang].project_nav_idle;
     }
 
-    let slideSwapTimer;
-    function goSlide(idx) {
-      curSlide = (idx + websites.length) % websites.length;
-      const card = document.getElementById('webShowcaseCard');
-      clearTimeout(slideSwapTimer);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        card.classList.remove('is-switching');
-        renderSlide();
-        return;
-      }
-      card.classList.add('is-switching');
-      slideSwapTimer = setTimeout(() => {
-        renderSlide();
-        requestAnimationFrame(() => card.classList.remove('is-switching'));
-      }, 160);
+    document.getElementById('projectPrev').addEventListener('click', () => {
+      const index = websites.findIndex(project => project.id === activeProjectId);
+      activateProject(websites[(index - 1 + websites.length) % websites.length].id);
+    });
+    document.getElementById('projectNext').addEventListener('click', () => {
+      const index = websites.findIndex(project => project.id === activeProjectId);
+      activateProject(websites[(index + 1) % websites.length].id);
+    });
+
+    function buildProjectGallery() {
+      projectGallery.replaceChildren(...websites.map((project, index) => {
+        const card = document.createElement('article');
+        card.className = 'project-card reveal';
+        card.dataset.projectId = project.id;
+        card.dataset.previewMode = narrowProjectView.matches ? 'mobile' : 'desktop';
+        card.setAttribute('aria-labelledby', `project-title-${project.id}`);
+        card.innerHTML = `
+          <header class="project-card-head">
+            <div><span class="project-index" data-field="index"></span><h3 id="project-title-${project.id}" data-field="title"></h3></div>
+            <span class="project-live-state" data-field="status"></span>
+          </header>
+          <div class="project-poster">
+            <img data-field="cover" alt="" loading="lazy">
+            <span class="project-poster-label" data-field="cover-label"></span>
+            <button class="project-poster-open" type="button" data-open aria-expanded="false"><span data-ui="explore"></span></button>
+          </div>
+          <div class="project-card-controls" hidden>
+            <div class="project-device-switch" role="group" data-ui-label="preview">
+              <button type="button" class="project-device-btn" data-mode="desktop" data-ui="desktop"></button>
+              <button type="button" class="project-device-btn" data-mode="mobile" data-ui="mobile"></button>
+            </div>
+            <button type="button" class="project-close" data-close></button>
+          </div>
+          <div class="project-live-window" hidden><iframe title="" loading="lazy" allow="fullscreen; autoplay"></iframe></div>
+          <p class="project-description" data-field="summary"></p>
+          <details class="project-notes">
+            <summary data-ui="details"></summary>
+            <p><strong data-ui="challenge"></strong> <span data-field="prob"></span></p>
+            <p><strong data-ui="execution"></strong> <span data-field="solution"></span></p>
+            <p><strong data-ui="role"></strong> <span data-field="role"></span></p>
+          </details>
+          <footer class="project-card-bottom">
+            <div class="tags" data-field="tags"></div>
+            <div class="card-actions"><a class="mini-btn gold" data-field="open" target="_blank" rel="noopener noreferrer"></a><a class="mini-btn" data-field="tv" href="demos/sam/index.html?view=tv" target="_blank" rel="noopener noreferrer" hidden></a></div>
+          </footer>
+        `;
+        const cover = card.querySelector('[data-field="cover"]');
+        cover.src = projectCovers[project.id].src;
+        cover.alt = projectCovers[project.id].alt;
+        card.querySelector('[data-field="open"]').href = project.url;
+        card.querySelector('[data-field="tv"]').hidden = project.id !== 'sam';
+        card.querySelector('[data-open]').addEventListener('click', () => activateProject(project.id));
+        card.querySelector('[data-close]').addEventListener('click', () => closeProject(card));
+        card.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setProjectMode(card, button.dataset.mode)));
+        return card;
+      }));
+      projectGallery.querySelectorAll('.reveal').forEach(card => revObs.observe(card));
+      updateProjectGallery(curLang);
     }
 
-    document.getElementById('prevWeb').addEventListener('click', () => goSlide(curSlide - 1));
-    document.getElementById('nextWeb').addEventListener('click', () => goSlide(curSlide + 1));
-
-    document.querySelectorAll('#samTabs .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#samTabs .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        curSamSrc = btn.dataset.src;
-        curSamCap = btn.dataset.cap;
-        samImg.hidden = false;
-        document.getElementById('previewFallback').hidden = true;
-        samImg.style.opacity = 0.2;
-        setTimeout(() => { samImg.src = curSamSrc; samImg.style.opacity = 1; }, 150);
+    function updateProjectGallery(lang) {
+      if (!projectGallery.children.length) return;
+      const ui = dict[lang];
+      projectGallery.querySelectorAll('.project-card').forEach((card, index) => {
+        const project = websites.find(item => item.id === card.dataset.projectId);
+        const cover = projectCovers[project.id];
+        card.querySelector('[data-field="index"]').textContent = `0${index + 1} / ${cover.label[lang]}`;
+        card.querySelector('[data-field="title"]').textContent = project.title[lang];
+        card.querySelector('[data-field="status"]').textContent = card.classList.contains('is-active') ? ui.project_active : ui.project_idle;
+        card.querySelector('[data-field="cover-label"]').replaceChildren(document.createTextNode(cover.label[lang]), Object.assign(document.createElement('span'), { textContent: project.badge[lang] }));
+        card.querySelector('[data-field="summary"]').textContent = project.sol[lang];
+        card.querySelector('[data-field="prob"]').textContent = project.prob[lang];
+        card.querySelector('[data-field="solution"]').textContent = project.sol[lang];
+        card.querySelector('[data-field="role"]').textContent = project.role[lang];
+        card.querySelector('[data-ui="explore"]').textContent = ui.project_explore;
+        card.querySelector('[data-ui="desktop"]').textContent = ui.project_desktop;
+        card.querySelector('[data-ui="mobile"]').textContent = ui.project_mobile;
+        card.querySelector('[data-ui="details"]').textContent = ui.project_details;
+        card.querySelector('[data-ui="challenge"]').textContent = ui.lbl_chal;
+        card.querySelector('[data-ui="execution"]').textContent = ui.lbl_sol;
+        card.querySelector('[data-ui="role"]').textContent = ui.lbl_role;
+        card.querySelector('[data-field="open"]').textContent = ui.project_open;
+        card.querySelector('[data-field="tv"]').textContent = ui.project_tv;
+        card.querySelector('[data-close]').textContent = ui.project_close;
+        card.querySelector('[data-ui-label="preview"]').setAttribute('aria-label', `${ui.project_preview}: ${project.title[lang]}`);
+        const tags = card.querySelector('[data-field="tags"]');
+        tags.replaceChildren(...project.tags.map(label => { const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = label; return tag; }));
+        const iframe = card.querySelector('iframe');
+        iframe.title = `${ui.project_preview}: ${project.title[lang]}`;
+        card.querySelector('[data-open]').setAttribute('aria-label', `${ui.project_explore}: ${project.title[lang]}`);
+        card.querySelector('[data-open]').setAttribute('aria-expanded', String(card.classList.contains('is-active')));
+        card.querySelectorAll('[data-mode]').forEach(button => {
+          const active = button.dataset.mode === card.dataset.previewMode;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
       });
-    });
+      projectGallery.setAttribute('aria-label', ui.project_gallery);
+      document.getElementById('projectPrev').setAttribute('aria-label', ui.project_nav_prev);
+      document.getElementById('projectNext').setAttribute('aria-label', ui.project_nav_next);
+      updateProjectNav();
+    }
 
-    btnDesktop.addEventListener('click', () => {
-      isMobilePreview = false;
-      btnDesktop.classList.add('active');
-      btnDesktop.setAttribute('aria-pressed', 'true');
-      btnMobile.classList.remove('active');
-      btnMobile.setAttribute('aria-pressed', 'false');
-      webFrame.classList.remove('mobile-mode');
-      setTimeout(scaleIframe, 60);
-    });
-    btnMobile.addEventListener('click', () => {
-      isMobilePreview = true;
-      btnMobile.classList.add('active');
-      btnMobile.setAttribute('aria-pressed', 'true');
-      btnDesktop.classList.remove('active');
-      btnDesktop.setAttribute('aria-pressed', 'false');
-      webFrame.classList.add('mobile-mode');
-      setTimeout(scaleIframe, 60);
+    function scaleProjectFrame(card) {
+      if (!card?.classList.contains('is-active')) return;
+      const frame = card.querySelector('.project-live-window');
+      const iframe = frame.querySelector('iframe');
+      const mobile = card.dataset.previewMode === 'mobile';
+      const width = mobile ? 390 : 1280;
+      const height = mobile ? 850 : 1050;
+      const scale = Math.min(frame.clientWidth / width, 1);
+      iframe.style.width = `${width}px`;
+      iframe.style.height = `${height}px`;
+      iframe.style.transform = `scale(${scale})`;
+    }
+
+    function setProjectMode(card, mode) {
+      card.dataset.previewMode = mode;
+      card.querySelectorAll('[data-mode]').forEach(button => {
+        const active = button.dataset.mode === mode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      scaleProjectFrame(card);
+    }
+
+    function closeProject(card, restoreFocus = true) {
+      if (!card?.classList.contains('is-active')) return;
+      card.classList.remove('is-active');
+      card.querySelector('.project-live-window').hidden = true;
+      card.querySelector('.project-card-controls').hidden = true;
+      card.querySelector('.project-live-window iframe').src = 'about:blank';
+      card.querySelector('[data-open]').setAttribute('aria-expanded', 'false');
+      activeProjectId = null;
+      card.querySelector('[data-field="status"]').textContent = dict[curLang].project_idle;
+      if (restoreFocus) card.querySelector('[data-open]').focus({ preventScroll: true });
+      updateProjectNav();
+    }
+
+    function activateProject(projectId) {
+      if (activeProjectId === projectId) return;
+      if (activeProjectId) closeProject(projectGallery.querySelector(`[data-project-id="${activeProjectId}"]`), false);
+      const card = projectGallery.querySelector(`[data-project-id="${projectId}"]`);
+      const project = websites.find(item => item.id === projectId);
+      if (!card || !project) return;
+      activeProjectId = projectId;
+      card.classList.add('is-active');
+      card.querySelector('.project-live-window').hidden = false;
+      card.querySelector('.project-card-controls').hidden = false;
+      card.querySelector('[data-field="status"]').textContent = dict[curLang].project_active;
+      card.querySelector('[data-open]').setAttribute('aria-expanded', 'true');
+      card.querySelector('.project-live-window iframe').src = project.url;
+      requestAnimationFrame(() => {
+        scaleProjectFrame(card);
+        card.querySelector('[data-close]').focus({ preventScroll: true });
+      });
+      updateProjectNav();
+    }
+
+    function goSlide(index) {
+      const safeIndex = (index + websites.length) % websites.length;
+      activateProject(websites[safeIndex].id);
+    }
+
+    let previousNarrowProjectView = narrowProjectView.matches;
+    window.addEventListener('resize', () => {
+      const nowNarrow = narrowProjectView.matches;
+      const card = activeProjectId ? projectGallery.querySelector(`[data-project-id="${activeProjectId}"]`) : null;
+      if (card && nowNarrow !== previousNarrowProjectView) setProjectMode(card, nowNarrow ? 'mobile' : 'desktop');
+      else if (card) scaleProjectFrame(card);
+      previousNarrowProjectView = nowNarrow;
+    }, { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !activeProjectId || document.getElementById('lightbox').classList.contains('open') || worldPicker.classList.contains('is-open')) return;
+      closeProject(projectGallery.querySelector(`[data-project-id="${activeProjectId}"]`));
     });
 
     // 4. SIGINT Switcher & Lightbox
@@ -1416,7 +1359,6 @@
     document.querySelectorAll('.work-visual[role="button"]').forEach(el => el.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); el.click(); }
     }));
-    document.getElementById('samImg').addEventListener('load', () => { document.getElementById('previewFallback').hidden = true; });
     document.getElementById('lbImg').addEventListener('load', event => { event.currentTarget.hidden = false; document.getElementById('lbFallback').hidden = true; });
     document.getElementById('sigintImg').addEventListener('error', event => { event.currentTarget.hidden = true; event.currentTarget.parentElement.classList.add('image-fallback'); });
     document.getElementById('sigintImg').addEventListener('load', event => { event.currentTarget.hidden = false; event.currentTarget.parentElement.classList.remove('image-fallback'); });
@@ -1544,8 +1486,9 @@
         m1_title: "Custom Systems", m1: "Tailored, not templated", m2_title: "Fast by Design", m2: "Lean frontend choices", m3: "Design + Engineering",
         cta_work: "Explore Selected Work", cta_contact: "Start a Project", cta_est: "Quote Calculator", prof_tag: "Founder & Web Specialist",
         w_kicker: "01 / Selected Work", w_title: "Websites Built to <em>Convert.</em>",
-        w_sub: "Use the arrows to browse selected work. Live demos include desktop and mobile preview controls.",
+        w_sub: "Three projects in one calm overview. Open a live demo when you want to explore it.",
         live_int: "Interactive Live Preview (Scroll & Click)", expand_lbl: "Expand ⤢",
+        project_idle: "LIVE / ON REQUEST", project_active: "LIVE / ACTIVE", project_explore: "Explore live demo", project_close: "Close live preview", project_details: "Project notes", project_preview: "Live preview", project_desktop: "Desktop", project_mobile: "Mobile", project_open: "Open full demo ↗", project_tv: "Open TV mode ↗", project_gallery: "Selected website projects", project_nav_hint: "Navigate live demos", project_nav_idle: "Choose a project", project_nav_prev: "Previous project", project_nav_next: "Next project",
         lbl_chal: "Challenge:", lbl_sol: "Execution:", lbl_role: "Role:",
         labs_kicker: "02 / Labs & Technical R&D", labs_title: "Experiments with <em>purpose.</em>", labs_sub: "Independent builds and visual exploration that strengthen the work behind the studio.",
         console_link: "> console",
@@ -1586,8 +1529,9 @@
         m1_title: "Sistem Custom", m1: "Dirancang, bukan template", m2_title: "Ringan Sejak Desain", m2: "Pilihan frontend efisien", m3: "Desain + Engineering",
         cta_work: "Jelajahi Karya Pilihan", cta_contact: "Mulai Proyek", cta_est: "Lihat Estimasi", prof_tag: "Founder & Spesialis Web",
         w_kicker: "01 / Karya Pilihan", w_title: "Website yang <em>Menjual &amp; Berkelas.</em>",
-        w_sub: "Gunakan panah untuk menjelajahi karya pilihan. Demo live menyediakan kontrol pratinjau desktop dan mobile.",
+        w_sub: "Tiga proyek dalam satu tampilan yang tenang. Buka demo live saat ingin menjelajahinya.",
         live_int: "Live Preview Interaktif (Bisa Scroll & Klik)", expand_lbl: "Perbesar ⤢",
+        project_idle: "LIVE / SIAP DIBUKA", project_active: "LIVE / AKTIF", project_explore: "Jelajahi demo live", project_close: "Tutup preview live", project_details: "Catatan proyek", project_preview: "Preview live", project_desktop: "Desktop", project_mobile: "Mobile", project_open: "Buka demo penuh ↗", project_tv: "Buka mode TV ↗", project_gallery: "Proyek website pilihan", project_nav_hint: "Navigasi demo live", project_nav_idle: "Pilih proyek", project_nav_prev: "Proyek sebelumnya", project_nav_next: "Proyek berikutnya",
         lbl_chal: "Tantangan:", lbl_sol: "Eksekusi:", lbl_role: "Peran:",
         labs_kicker: "02 / Eksperimen dan R&D Teknis", labs_title: "Eksplorasi yang <em>punya tujuan.</em>", labs_sub: "Proyek mandiri dan eksplorasi visual yang memperkuat proses kreatif studio.",
         console_link: "> konsol",
@@ -1620,6 +1564,7 @@
     };
 
     let curLang = localStorage.getItem('rexdhiya_v5_lang') || 'en';
+    buildProjectGallery();
     function applyLang(lang) {
       curLang = lang;
       localStorage.setItem('rexdhiya_v5_lang', lang);
@@ -1635,7 +1580,7 @@
       setMobileMenu(navLinks.classList.contains('open'));
       worldPickerClose.setAttribute('aria-label', dict[lang].picker_close);
       worldPickerBackdrop.setAttribute('aria-label', dict[lang].picker_close);
-      renderSlide();
+      updateProjectGallery(lang);
       updateEstimator();
     }
     document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
@@ -1866,9 +1811,10 @@
         const to = event.relatedTarget instanceof Element ? event.relatedTarget.closest('a, button, [role="button"], .lux-card, .work-visual') : null;
         if (from && from !== to) studioCursor.classList.remove('is-active');
       });
-      const liveIframe = document.getElementById('liveIframe');
-      liveIframe.addEventListener('pointerenter', () => studioCursor.classList.add('is-away'));
-      liveIframe.addEventListener('pointerleave', () => studioCursor.classList.remove('is-away'));
+      projectGallery.querySelectorAll('.project-live-window iframe').forEach(liveIframe => {
+        liveIframe.addEventListener('pointerenter', () => studioCursor.classList.add('is-away'));
+        liveIframe.addEventListener('pointerleave', () => studioCursor.classList.remove('is-away'));
+      });
     }
 
     // GSAP + ScrollTrigger + Lenis provide the editorial motion system; CSS stays as a fallback.

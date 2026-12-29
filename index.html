@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>REXDHIYA — Studio Journey Preview</title>
+  <title>REXDHIYA - Custom Web &amp; Interactive Studio</title>
   <meta name="description" content="Rexaldo Dhiya (Rexdhiya) — Custom Web Development, Editorial UI/UX, and Lightweight Digital Systems." />
   <meta property="og:type" content="website">
   <meta property="og:title" content="REXDHIYA — Editorial Websites &amp; Interactive Systems">
@@ -168,8 +168,7 @@
     /* Chapter 01: Profile */
     .intro-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
     .status-badge { display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px; border-radius: var(--radius-control); background: var(--surface); border: 1px solid var(--border); font-family: var(--sans); font-size: 0.82rem; color: var(--body); margin-bottom: 18px; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-live); animation: pulse 3.2s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.58; } }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--status-live); }
     .editorial-lead { font-family: var(--display); font-size: clamp(1.85rem, 3.8vw, 3rem); line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 20px; }
     .editorial-lead em { font-family: var(--serif); font-weight: 400; color: var(--accent); font-size: 1.12em; }
     .intro-body { color: var(--body); font-size: 0.98rem; font-weight: 400; max-width: 540px; margin-bottom: 28px; }
@@ -346,6 +345,7 @@
     .addon-btn.active { border-color: var(--accent-border); background: var(--accent-soft); }
     .addon-btn:active { transform: scale(.98); }
     .addon-name { font-size: 0.84rem; font-weight: 500; display: block; }
+    .addon-description { display: block; margin-top: 5px; max-width: 34ch; color: var(--muted); font-size: .75rem; line-height: 1.45; }
     .addon-cost { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
     .addon-check { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border-strong); display: grid; place-items: center; flex-shrink: 0; }
     .addon-check svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -358,7 +358,8 @@
     .sum-lines { list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem; color: var(--muted); }
     .sum-lines li { display: flex; justify-content: space-between; gap: 10px; }
     .sum-lines li strong { color: var(--text); font-weight: 500; }
-    .sum-note { font-size: 0.76rem; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+    .pricing-terms { margin-top: 12px; color: var(--body); font-size: .82rem; line-height: 1.5; }
+    .sum-note { font-size: 0.76rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
 
     /* Journey & Live CLI */
     .split-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
@@ -376,7 +377,7 @@
     .cli-head { min-height: 44px; padding: 13px 18px; background: var(--surface-elevated); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
     .cli-dots { display: flex; gap: 6px; }
     .cli-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(242, 240, 236, 0.2); }
-    .cli-dots span:first-child { background: var(--status-live); animation: pulse 3.2s ease-in-out infinite; }
+    .cli-dots span:first-child { background: var(--status-live); }
     .cli-dots span:nth-child(2), .cli-dots span:nth-child(3) { background: rgba(242, 239, 233, 0.16); }
     .cli-quick { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; background: rgba(9, 9, 11, 0.45); }
     .cmd-chip { font-family: var(--mono); font-size: 0.75rem; min-height: 36px; padding: 4px 10px; border-radius: 6px; background: rgba(242, 239, 233, 0.04); border: 1px solid var(--border); color: var(--muted); cursor: pointer; transition: color 220ms var(--ease), border-color 220ms var(--ease), background 220ms var(--ease); }
@@ -587,11 +588,11 @@
       .menu-btn { display: inline-block; padding: 6px 10px; }
       .addons-grid, .metrics-strip { grid-template-columns: 1fr; }
       .nav-links {
-        position: fixed; z-index: 130; top: calc(76px + env(safe-area-inset-top)); left: 14px; right: 14px;
+        position: fixed; z-index: 80; top: calc(76px + env(safe-area-inset-top)); left: 14px; right: 14px;
         max-height: calc(100svh - 96px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain;
         display: flex; flex-direction: column; gap: 0; padding: 10px 16px;
-        background: #131518; border: 1px solid var(--border-strong); border-radius: 10px;
-        box-shadow: 0 30px 90px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.04);
+        background: rgba(19, 21, 24, 0.96); backdrop-filter: blur(12px); border: 1px solid var(--border-strong); border-radius: 10px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         visibility: hidden; opacity: 0; pointer-events: none; clip-path: inset(0 0 100% 0 round 10px); transform: translateY(-10px);
         transition: clip-path 620ms cubic-bezier(.16,1,.3,1),transform 620ms cubic-bezier(.16,1,.3,1),opacity 300ms ease,visibility 0s 620ms;
       }
@@ -712,7 +713,7 @@
       <div class="arrival-main">
         <div class="arrival-copy">
           <p class="arrival-index" data-i18n="arrival_index">A studio for screens, systems, and play</p>
-          <h1 class="arrival-title" id="arrivalTitle" data-i18n-html="arrival_title">Built to work.<br>Made to <em>play.</em></h1>
+          <h2 class="arrival-title" id="arrivalTitle" data-i18n-html="arrival_title">Built to work.<br>Made to <em>play.</em></h2>
           <p class="arrival-description" data-i18n="arrival_copy">Independent web craft with a systems mind and a player’s curiosity. Interfaces, digital products, and game-shaped experiments.</p>
           <div class="arrival-actions">
             <a href="#top" class="arrival-enter" data-cursor="ENTER" data-i18n="arrival_enter">Enter the studio <span aria-hidden="true">↗</span></a>
@@ -766,7 +767,7 @@
         <li><a href="#work" data-i18n="nav_work">Selected Work</a></li>
         <li><a href="#labs" data-i18n="nav_labs">Labs</a></li>
         <li><a href="#estimator" data-i18n="nav_calc">Estimator</a></li>
-        <li><a href="#journey" data-i18n="nav_bg">Journey</a></li>
+        <li><a href="#journey" data-i18n="nav_bg">Background</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
       <div class="nav-right">
@@ -841,7 +842,7 @@
       <div class="ch-head reveal">
         <div>
           <span class="ch-kicker" data-i18n="labs_kicker">02 / Labs &amp; Technical R&amp;D</span>
-          <h2 class="ch-title" data-i18n-html="labs_title">Experiments with <em>purpose.</em></h2>
+          <h2 class="ch-title" data-i18n-html="labs_title">Experiments with purpose.</h2>
         </div>
         <p class="ch-sub" data-i18n="labs_sub">Independent builds and visual exploration that strengthen the work behind the studio.</p>
       </div>
@@ -869,9 +870,9 @@
           <div class="work-visual" data-cursor="EXPLORE">
             <div class="qr-mockup">
               <div class="qr-term">
-                <div class="ok">&gt; local_dropzone.py</div>
-                <div>Mode: Offline LAN / Hotspot</div>
-                <div>Cloud: 0 MB Required</div>
+                <div class="ok" data-i18n="qr_title">&gt; local_dropzone.py</div>
+                <div data-i18n="qr_mode">Mode: Offline LAN / Hotspot</div>
+                <div data-i18n="qr_cloud">Cloud: 0 MB required</div>
                 <div class="ip">http://192.168.43.1:8000</div>
               </div>
               <div class="qr-box" aria-hidden="true">
@@ -917,7 +918,7 @@
   <section class="chapter process-section" id="process" tabindex="-1">
     <div class="container">
       <div class="ch-head reveal">
-        <div><span class="ch-kicker" data-i18n="process_kicker">03 / The working rhythm</span><h2 class="ch-title" data-i18n-html="process_title">Clear steps. <em>Good work.</em></h2></div>
+        <div><span class="ch-kicker" data-i18n="process_kicker">03 / The working rhythm</span><h2 class="ch-title" data-i18n-html="process_title">Clear steps. Good work.</h2></div>
       </div>
       <ol class="process-list reveal">
         <li><span>01</span><h3 data-i18n="step_audit">Audit &amp; Scope</h3><p data-i18n="step_audit_desc">Understand the goal, audience, and practical constraints.</p></li>
@@ -934,7 +935,7 @@
       <div class="ch-head reveal">
         <div>
           <span class="ch-kicker" data-i18n="s_kicker">04 / Engagement Estimator</span>
-          <h2 class="ch-title" data-i18n-html="s_title">Configure Your <em>Custom Build.</em></h2>
+          <h2 class="ch-title" data-i18n-html="s_title">Configure Your Custom Build.</h2>
         </div>
         <p class="ch-sub" data-i18n="s_sub">Select a base tier and toggle optional features to preview a transparent starting estimate instantly.</p>
       </div>
@@ -947,7 +948,7 @@
                 <div class="pkg-top-row"><h3 data-i18n="p_des_t">Starter / Landing System</h3></div>
                 <p data-i18n="p_des_d">A clear, custom single-page website for a campaign, service, or early-stage business.</p>
               </div>
-              <span class="pkg-price" id="price-design">$350</span>
+              <span class="pkg-price" id="price-design">Starting at $350</span>
             </button>
 
             <button type="button" class="lux-card pkg-option selected" data-pkg="landing" aria-pressed="true">
@@ -955,7 +956,7 @@
                 <div class="pkg-top-row"><h3 data-i18n="p_lan_t">Signature Interactive Build</h3><span class="rec-tag"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m8 1.5 1.9 4.1 4.5.5-3.3 3.1.9 4.5L8 11.4l-4 2.3.8-4.5L1.5 6.1 6 5.6 8 1.5Z"/></svg><span data-i18n="rec_tag">Recommended</span></span></div>
                 <p data-i18n="p_lan_d">A distinctive, multi-section web experience with custom interactions, responsive layouts, and a polished handover.</p>
               </div>
-              <span class="pkg-price" id="price-landing">$850</span>
+              <span class="pkg-price" id="price-landing">Starting at $850</span>
             </button>
 
             <button type="button" class="lux-card pkg-option" data-pkg="portal" aria-pressed="false">
@@ -971,9 +972,9 @@
             <span class="addons-label" data-i18n="addons_lbl">Optional Upgrades (Click to Toggle)</span>
             <div class="addons-grid" id="addonsGrid">
               <button type="button" class="addon-btn" data-addon="motion" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_motion">Interactive Motion &amp; Micro-UX</span><span class="addon-cost" id="cost-motion">+$120</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
-              <button type="button" class="addon-btn" data-addon="bilingual" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_bi">Bilingual Switcher (EN / ID)</span><span class="addon-cost" id="cost-bilingual">+$100</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
+              <button type="button" class="addon-btn" data-addon="bilingual" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_bi">Bilingual Switcher (EN / ID)</span><span class="addon-description" data-i18n="ad_bi_desc">Translated copy is supplied by the client; translation can be scoped separately.</span><span class="addon-cost" id="cost-bilingual">+$100</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
               <button type="button" class="addon-btn" data-addon="ai" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_ai">AI / API Prototype Integration</span><span class="addon-cost" id="cost-ai">+$350</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
-              <button type="button" class="addon-btn" data-addon="domain" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_dom">Custom Domain Setup Assist</span><span class="addon-cost" id="cost-domain">+$120</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
+              <button type="button" class="addon-btn" data-addon="domain" aria-pressed="false"><div><span class="addon-name" data-i18n="ad_dom">Launch, DNS &amp; Handover</span><span class="addon-description" data-i18n="ad_dom_desc">DNS and SSL setup, email authentication (SPF/DKIM/DMARC), Google Search Console, sitemap.xml, and full client ownership handover.</span><span class="addon-cost" id="cost-domain">+$120</span></div><span class="addon-check"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 8 3.2 3.2L13 4.5"/></svg></span></button>
             </div>
           </div>
         </div>
@@ -984,7 +985,8 @@
           <span class="sum-eta" id="sumEta">Est. Delivery: 10–18 Working Days</span>
           <ul class="sum-lines" id="sumLines"></ul>
           <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="waQuoteBtn" style="width:100%;" data-i18n="btn_send_wa">Send Scope via WhatsApp &nearr;</a>
-          <p class="sum-note" data-i18n="sum_note">Scope and estimate are a starting point. Final scope depends on pages, integrations and delivery needs. Founding Client Rate — 2 portfolio slots open for qualifying projects.</p>
+          <p class="pricing-terms" data-i18n="pricing_terms">50% deposit to start &#183; 2 revision rounds included &#183; excludes annual domain/hosting fees.</p>
+          <p class="sum-note" data-i18n="sum_note">Scope and estimate are a starting point. Final scope depends on pages, integrations and delivery needs.</p>
         </aside>
       </div>
     </div>
@@ -996,7 +998,7 @@
       <div class="ch-head reveal">
         <div>
           <span class="ch-kicker" data-i18n="b_kicker">05 / Background &amp; Credentials</span>
-          <h2 class="ch-title" data-i18n-html="b_title">Design Roots, <em>Engineer's Core.</em></h2>
+          <h2 class="ch-title" data-i18n-html="b_title">Design roots, engineering practice.</h2>
         </div>
         <p class="ch-sub" data-i18n="b_sub">A concise timeline of my education and experience.</p>
       </div>
@@ -1011,7 +1013,7 @@
         </div>
 
         <div class="lux-card cli-card panel reveal" id="studio-console" tabindex="-1">
-          <div class="cli-head"><div class="cli-dots"><span></span><span></span><span></span></div><span>rexdhiya@studio:~ (interactive)</span></div>
+          <div class="cli-head"><div class="cli-dots"><span></span><span></span><span></span></div><span data-i18n="cli_header">rexdhiya@studio:~ (interactive)</span></div>
           <div class="cli-quick">
             <button type="button" class="cmd-chip" onclick="runCmd('whoami')">whoami</button>
             <button type="button" class="cmd-chip" onclick="runCmd('stack')">stack</button>
@@ -1020,10 +1022,10 @@
             <button type="button" class="cmd-chip" onclick="runCmd('clear')">clear</button>
           </div>
           <div class="cli-body" id="cliBody">
-            <div class="cli-line accent">REXDHIYA Interactive Shell v5.0 — Ready.</div>
-            <div class="cli-line">Click a command above or type 'help' below and press Enter.</div>
+            <div class="cli-line accent" data-i18n="cli_ready">REXDHIYA Interactive Shell v5.0 - Ready.</div>
+            <div class="cli-line" data-i18n="cli_hint">Click a command above or type help below and press Enter.</div>
           </div>
-          <form class="cli-input-row" id="cliForm"><label class="sr-only" for="cliInput">Terminal command</label><span aria-hidden="true">&gt;</span><input type="text" class="cli-input" id="cliInput" placeholder="type 'stack', 'works', 'hire'..." autocomplete="off" /></form>
+          <form class="cli-input-row" id="cliForm"><label class="sr-only" for="cliInput" data-i18n="cli_label">Terminal command</label><span aria-hidden="true">&gt;</span><input type="text" class="cli-input" id="cliInput" data-i18n-placeholder="cli_placeholder" placeholder="type 'stack', 'works', 'hire'..." autocomplete="off" /></form>
         </div>
       </div>
     </div>
@@ -1034,7 +1036,7 @@
     <div class="container">
       <div class="lux-card contact-card reveal">
         <span class="ch-kicker" data-i18n="c_kicker">06 / Start a Conversation</span>
-        <h2 data-i18n-html="c_title">Let's build something <em>impossible to ignore.</em></h2>
+        <h2 data-i18n-html="c_title">Have an outdated site&mdash;or none yet? Send the link and I'll reply with concrete fixes.</h2>
         <p data-i18n="c_desc">Send your brief, rough references, or configured estimate directly via WhatsApp or Email. Fast response, clear milestones.</p>
         <div class="contact-btns">
           <a href="https://wa.me/6289531003685" target="_blank" rel="noopener noreferrer" class="btn btn-gold">WhatsApp (+62 895-3100-3685) &nearr;</a>
@@ -1061,7 +1063,7 @@
     <div class="lightbox-box">
       <img id="lbImg" src="" alt="Expanded portfolio project preview" onerror="this.hidden=true; document.getElementById('lbFallback').hidden=false;" />
       <span id="lbFallback" class="preview-fallback" hidden>Image preview unavailable</span>
-      <div class="lightbox-foot"><span id="lbCap"></span><button type="button" class="mini-btn" onclick="closeLightbox()">ESC / Close</button></div>
+      <div class="lightbox-foot"><span id="lbCap"></span><button type="button" class="mini-btn" onclick="closeLightbox()" data-i18n="lb_close">ESC / Close</button></div>
     </div>
   </div>
 
@@ -1361,41 +1363,62 @@
     // Adjust these starting scope values here before publishing a new rate card.
     const pricingData = {
       packages: {
-        design:  { en: "Starter / Landing System", id: "Starter / Sistem Landing", usd: 350,  idr: 2500000, days: [5, 8] },
-        landing: { en: "Signature Interactive Build", id: "Signature Interactive Build", usd: 850, idr: 5500000, days: [10, 18] },
-        portal:  { en: "Flagship Portal / Multi-Page & AI MVP", id: "Portal Flagship / Multi-Halaman & MVP AI", usd: 1800, idr: 12000000, quote: true, days: [18, 35] }
+        design:  { en: "Starter / Landing System", id: "Starter / Sistem Landing", usd: 350, days: [5, 8] },
+        landing: { en: "Signature Interactive Build", id: "Signature Interactive Build", usd: 850, days: [10, 18] },
+        portal:  { en: "Flagship Portal / Multi-Page & AI MVP", id: "Portal Flagship / Multi-Halaman & MVP AI", usd: 1800, quote: true, days: [18, 35] }
       },
       addons: {
-        motion:    { en: "Interactive Motion & UX", id: "Animasi & Micro-UX", usd: 120, idr: 750000, extraDay: 2 },
-        bilingual: { en: "Bilingual (EN / ID)", id: "Bilingual (EN / ID)", usd: 100, idr: 650000, extraDay: 1 },
-        ai:        { en: "AI / API Integration", id: "Integrasi AI / API", usd: 350, idr: 2000000, extraDay: 4 },
-        domain:    { en: "Custom Domain Setup", id: "Setup Domain Kustom", usd: 120, idr: 750000, extraDay: 0 }
+        motion:    { en: "Interactive Motion & UX", id: "Animasi & Micro-UX", usd: 120, extraDay: 2 },
+        bilingual: { en: "Bilingual (EN / ID)", id: "Bilingual (EN / ID)", usd: 100, extraDay: 1 },
+        ai:        { en: "AI / API Integration", id: "Integrasi AI / API", usd: 350, extraDay: 4 },
+        domain:    { en: "Launch, DNS & Handover", id: "Peluncuran, DNS & Serah Terima", usd: 120, extraDay: 0 }
       }
     };
     let selectedPkg = 'landing';
     const activeAddons = new Set();
-    function fmtMoney(usd, idr) { return curLang === 'id' ? 'Rp ' + idr.toLocaleString('id-ID') : '$' + usd; }
-    function fmtPackage(pkg) { return pkg.quote ? 'Custom Quote' : fmtMoney(pkg.usd, pkg.idr); }
-    function fmtStartingPrice(pkg) { return pkg.quote ? 'Custom Quote' : (curLang === 'id' ? 'Mulai ' : 'Starting at ') + fmtMoney(pkg.usd, pkg.idr); }
+    function fmtMoney(usd) { return '$' + usd.toLocaleString('en-US'); }
+    function fmtPackage(pkg) { return pkg.quote ? dict[curLang].quote_label : fmtMoney(pkg.usd); }
+    function fmtStartingPrice(pkg) { return pkg.quote ? dict[curLang].quote_label : (curLang === 'id' ? 'Mulai ' : 'Starting at ') + fmtMoney(pkg.usd); }
     function updateEstimator() {
       const pkg = pricingData.packages[selectedPkg];
-      let totUsd = pkg.usd, totIdr = pkg.idr, minD = pkg.quote ? null : pkg.days[0], maxD = pkg.quote ? null : pkg.days[1];
+      let addonTotal = 0, minD = pkg.quote ? null : pkg.days[0], maxD = pkg.quote ? null : pkg.days[1];
       Object.keys(pricingData.packages).forEach(k => { const p = pricingData.packages[k]; document.getElementById('price-' + k).textContent = fmtStartingPrice(p); });
-      Object.keys(pricingData.addons).forEach(k => { const a = pricingData.addons[k]; document.getElementById('cost-' + k).textContent = '+' + fmtMoney(a.usd, a.idr); });
-      const lines = [`<li><strong>${pkg[curLang]}</strong><span>${fmtPackage(pkg)}${pkg.quote ? (curLang === 'id' ? ' · mulai Rp 12jt+' : ' · typically $1,800+') : ''}</span></li>`];
-      const addonNames = [];
+      Object.keys(pricingData.addons).forEach(k => { const a = pricingData.addons[k]; document.getElementById('cost-' + k).textContent = '+' + fmtMoney(a.usd); });
+      const lines = [];
+      const packageLine = document.createElement('li');
+      const packageName = document.createElement('strong');
+      const packagePrice = document.createElement('span');
+      packageName.textContent = pkg[curLang];
+      packagePrice.textContent = pkg.quote ? `${dict[curLang].quote_label} (${dict[curLang].quote_anchor})` : fmtPackage(pkg);
+      packageLine.append(packageName, packagePrice);
+      lines.push(packageLine);
       activeAddons.forEach(k => {
-        const a = pricingData.addons[k]; totUsd += a.usd; totIdr += a.idr; minD += a.extraDay; maxD += a.extraDay;
-        addonNames.push(a[curLang]);
-        lines.push(`<li><span>+ ${a[curLang]}</span><span>${fmtMoney(a.usd, a.idr)}</span></li>`);
+        const addon = pricingData.addons[k];
+        addonTotal += addon.usd;
+        if (!pkg.quote) { minD += addon.extraDay; maxD += addon.extraDay; }
+        const line = document.createElement('li');
+        const label = document.createElement('span');
+        const amount = document.createElement('span');
+        label.textContent = `+ ${addon[curLang]}`;
+        amount.textContent = fmtMoney(addon.usd);
+        line.append(label, amount);
+        lines.push(line);
       });
-      document.getElementById('sumTotal').textContent = pkg.quote ? 'Custom Quote' : fmtMoney(totUsd, totIdr) + '+';
-      document.getElementById('sumEta').textContent = pkg.quote ? (curLang === 'id' ? 'Timeline dibahas saat penentuan ruang lingkup' : 'Timeline confirmed during scoping') : (curLang === 'id' ? `Estimasi Pengerjaan: ${minD}–${maxD} Hari Kerja` : `Est. Delivery: ${minD}–${maxD} Working Days`);
-      document.getElementById('sumLines').innerHTML = lines.join('');
-      const addonText = addonNames.length ? ` + Add-ons: ${addonNames.join(', ')}` : '';
+      const estimate = pkg.quote
+        ? (addonTotal ? `${dict[curLang].quote_label} (+${fmtMoney(addonTotal)} ${dict[curLang].addons_est})` : dict[curLang].quote_label)
+        : fmtMoney(pkg.usd + addonTotal) + '+';
+      document.getElementById('sumTotal').textContent = estimate;
+      document.getElementById('sumEta').textContent = pkg.quote ? dict[curLang].quote_timeline : (curLang === 'id' ? `Estimasi pengerjaan: ${minD}-${maxD} hari kerja` : `Est. delivery: ${minD}-${maxD} working days`);
+      document.getElementById('sumLines').replaceChildren(...lines);
+      const addonText = activeAddons.size
+        ? (curLang === 'id' ? ` Fitur tambahan: ${[...activeAddons].map(k => pricingData.addons[k].id).join(', ')}.` : ` Add-ons: ${[...activeAddons].map(k => pricingData.addons[k].en).join(', ')}.`)
+        : '';
+      const quoteDetails = addonTotal
+        ? (curLang === 'id' ? `Penawaran khusus; estimasi fitur tambahan ${fmtMoney(addonTotal)}. Ruang lingkup utama dikonfirmasi setelah peninjauan.` : `Custom quote; selected add-ons estimated at ${fmtMoney(addonTotal)}. Core scope confirmed after review.`)
+        : (curLang === 'id' ? 'Penawaran khusus; ruang lingkup dan harga dikonfirmasi setelah peninjauan.' : 'Custom quote; scope and price confirmed after review.');
       const waMsg = curLang === 'id'
-        ? `Halo Rexdhiya, saya tertarik konsultasi paket "${pkg.id}"${addonText} (${pkg.quote ? 'Custom Quote, mulai Rp 12jt+' : 'estimasi awal ' + fmtMoney(totUsd, totIdr) + '+'}). Boleh diskusi detailnya?`
-        : `Hi Rexdhiya, I'd like to discuss the "${pkg.en}" package${addonText} (${pkg.quote ? 'Custom Quote, typically $1,800+' : 'starting estimate ' + fmtMoney(totUsd, totIdr) + '+'}). Are you available?`;
+        ? `Halo Rexdhiya, saya ingin membahas paket "${pkg.id}".${addonText} ${pkg.quote ? quoteDetails : `Estimasi awal ${fmtMoney(pkg.usd + addonTotal)}+.`}`
+        : `Hi Rexdhiya, I would like to discuss the "${pkg.en}" package.${addonText} ${pkg.quote ? quoteDetails : `Starting estimate ${fmtMoney(pkg.usd + addonTotal)}+.`}`;
       document.getElementById('waQuoteBtn').href = `https://wa.me/6289531003685?text=${encodeURIComponent(waMsg)}`;
     }
     document.querySelectorAll('#pkgStack .pkg-option').forEach(btn => {
@@ -1416,23 +1439,47 @@
     // 6. Live CLI Sandbox
     const cliBody = document.getElementById('cliBody'), cliInput = document.getElementById('cliInput');
     const cliResponses = {
-      help:   { cls: 'accent', text: "Available commands:\n  whoami  → Developer identity & focus\n  stack   → Core technical & design arsenal\n  works   → Websites & sub-products list\n  hire    → Direct WhatsApp & work email\n  clear   → Reset terminal output" },
-      whoami: { cls: 'ok',     text: "Rexaldo Dhiya (REXDHIYA)\nRole: Custom Website Specialist & Visual Designer\nBase: South Tangerang, Indonesia\nEdge: DKV Design Roots × Informatics Engineering" },
-      stack:  { cls: '',       text: "[Web]     HTML5, Modern CSS/Motion, JavaScript (ES6+), WordPress\n[Code/AI] Python, C++, SQL, Processing, Google AI Studio, Cloud Run\n[Design]  Figma, Affinity, Canva, Kdenlive, Shotcut\n[Deploy]  Git, GitHub Pages, Netlify" },
-      works:  { cls: '',       text: "[Main Websites]\n  01. SAM Indonesia  → Mosque super-portal & TV mode\n  02. KURO Roastery  → Light editorial e-commerce + live cart\n  03. Kairo Vex EPK  → Dark minimalist music artist site\n[Sub-Products]\n  04. SIGINT         → Grid shooter + Linux VFS terminal game\n  05. QR Dropzone    → Offline Python LAN file bridge" },
-      hire:   { cls: 'accent', text: "Status: OPEN FOR CUSTOM PROJECTS\nWhatsApp: +62 895-3100-3685 (Rexdhiya)\nEmail:    rexaldo.dhiya@gmail.com" }
+      help: { cls: 'accent', en: "Available commands:\n  whoami - identity and focus\n  stack - tools and platforms\n  works - featured projects\n  hire - contact details\n  clear - reset output", id: "Daftar perintah:\n  whoami - identitas dan fokus\n  stack - alat dan platform\n  works - proyek pilihan\n  hire - info kontak\n  clear - hapus keluaran" },
+      whoami: { cls: 'ok', en: "Rexaldo Dhiya (REXDHIYA)\nRole: Web developer and visual designer\nBase: South Tangerang, Indonesia\nBackground: Visual Communication Design and Informatics Engineering", id: "Rexaldo Dhiya (REXDHIYA)\nPeran: Developer web dan desainer visual\nDomisili: Tangerang Selatan, Indonesia\nLatar: Desain Komunikasi Visual dan Teknik Informatika" },
+      stack: { cls: '', en: "[Web] HTML, CSS, JavaScript, WordPress\n[Code/AI] Python, C++, SQL, Processing, Google AI Studio, Cloud Run\n[Design] Figma, Affinity, Canva, Kdenlive, Shotcut\n[Deploy] Git, GitHub Pages, Netlify", id: "[Web] HTML, CSS, JavaScript, WordPress\n[Code/AI] Python, C++, SQL, Processing, Google AI Studio, Cloud Run\n[Desain] Figma, Affinity, Canva, Kdenlive, Shotcut\n[Deploy] Git, GitHub Pages, Netlify" },
+      works: { cls: '', en: "[Main websites]\n  01. SAM Indonesia - mosque platform and TV mode\n  02. KURO Roastery - editorial store and live cart\n  03. Kairo Vex - electronic artist press kit\n[Other work]\n  04. SIGINT - tactical terminal game\n  05. QR Dropzone - offline LAN file transfer", id: "[Website utama]\n  01. SAM Indonesia - platform masjid dan mode TV\n  02. KURO Roastery - toko editorial dan keranjang live\n  03. Kairo Vex - press kit artis elektronik\n[Karya lain]\n  04. SIGINT - game terminal taktis\n  05. QR Dropzone - transfer file LAN offline" },
+      hire: { cls: 'accent', en: "Status: OPEN FOR CUSTOM PROJECTS\nWhatsApp: +62 895-3100-3685 (Rexdhiya)\nEmail: rexaldo.dhiya@gmail.com", id: "Status: TERBUKA UNTUK PROYEK CUSTOM\nWhatsApp: +62 895-3100-3685 (Rexdhiya)\nEmail: rexaldo.dhiya@gmail.com" }
     };
     function runCmd(raw) {
-      const cmd = raw.trim().toLowerCase(); if (!cmd) return;
-      if (cmd === 'clear') { const line = document.createElement('div'); line.className = 'cli-line accent'; line.textContent = "Terminal cleared. Type 'help' to list commands."; cliBody.replaceChildren(line); return; }
-      const echo = document.createElement('div'); echo.className = 'cli-line cmd'; echo.textContent = '$ ' + cmd; cliBody.appendChild(echo);
-      const res = document.createElement('div');
-      if (cliResponses[cmd]) { res.className = 'cli-line ' + cliResponses[cmd].cls; res.textContent = cliResponses[cmd].text; }
-      else if (cmd === 'sudo hire') { res.className = 'cli-line ok'; res.textContent = 'ACCESS GRANTED. Priority slot unlocked — contact WhatsApp (+62 895-3100-3685)!'; }
-      else { res.className = 'cli-line'; res.textContent = `bash: ${cmd}: command not found. Try 'help', 'stack', 'works', or 'hire'.`; }
-      cliBody.appendChild(res); cliBody.scrollTop = cliBody.scrollHeight;
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return false;
+      if (cmd === 'clear') {
+        const line = document.createElement('div');
+        line.className = 'cli-line accent';
+        line.textContent = dict[curLang].cli_cleared;
+        cliBody.replaceChildren(line);
+        return true;
+      }
+      const echo = document.createElement('div');
+      echo.className = 'cli-line cmd';
+      echo.textContent = '$ ' + cmd;
+      cliBody.appendChild(echo);
+      const result = document.createElement('div');
+      let valid = true;
+      if (cliResponses[cmd]) {
+        result.className = 'cli-line ' + cliResponses[cmd].cls;
+        result.textContent = cliResponses[cmd][curLang];
+      } else if (cmd === 'sudo hire') {
+        result.className = 'cli-line ok';
+        result.textContent = curLang === 'id' ? 'AKSES DIBERIKAN. Hubungi WhatsApp +62 895-3100-3685 untuk membahas proyek.' : 'ACCESS GRANTED. Contact WhatsApp +62 895-3100-3685 to discuss a project.';
+      } else {
+        valid = false;
+        result.className = 'cli-line';
+        result.textContent = curLang === 'id' ? `Perintah "${cmd}" belum dikenal. Coba help, whoami, stack, works, hire, atau clear.` : `Command "${cmd}" is not recognized. Try help, whoami, stack, works, hire, or clear.`;
+      }
+      cliBody.appendChild(result);
+      cliBody.scrollTop = cliBody.scrollHeight;
+      return valid;
     }
-    document.getElementById('cliForm').addEventListener('submit', (e) => { e.preventDefault(); runCmd(cliInput.value); cliInput.value = ''; });
+    document.getElementById('cliForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (runCmd(cliInput.value)) cliInput.value = '';
+    });
 
     // 7. Mobile Menu & Copy Email
     const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
@@ -1470,6 +1517,7 @@
     // 8. Bilingual Dictionary
     const dict = {
       en: {
+        quote_label: "Custom Quote", quote_anchor: "typically $1,800+", addons_est: "estimated add-ons", quote_timeline: "Timeline confirmed during scoping", lb_close: "ESC / Close", qr_title: "> local_dropzone.py", qr_mode: "Mode: Offline LAN / Hotspot", qr_cloud: "Cloud: 0 MB required", cli_header: "rexdhiya@studio:~ (interactive)", cli_label: "Terminal command", cli_placeholder: "Type help, stack, works, or hire...", cli_ready: "REXDHIYA Interactive Shell v5.0 - Ready.", cli_hint: "Click a command above or type help below and press Enter.", cli_cleared: "Terminal cleared. Type help to list commands.",
         nav_profile: "Overview", nav_work: "Selected Work", nav_labs: "Labs", nav_calc: "Estimator", nav_bg: "Background", nav_contact: "Contact", loop_label: "Studio loop",
         menu_open: "Menu", menu_close: "Close", menu_open_label: "Open navigation", menu_close_label: "Close navigation",
         arrival_index: "A studio for screens, systems, and play", arrival_title: "Built to work.<br>Made to <em>play.</em>", arrival_copy: "Independent web craft with a systems mind and a player’s curiosity. Interfaces, digital products, and game-shaped experiments.", arrival_enter: "Enter the studio", arrival_quick: "Open project index", arrival_scroll: "Scroll to explore",
@@ -1484,9 +1532,9 @@
         live_int: "Interactive Live Preview (Scroll & Click)", expand_lbl: "Expand ⤢",
         project_idle: "LIVE / ON REQUEST", project_active: "LIVE / ACTIVE", project_explore: "Explore live demo", project_close: "Close live preview", project_details: "Project notes", project_preview: "Live preview", project_desktop: "Desktop", project_mobile: "Mobile", project_open: "Open full demo ↗", project_tv: "Open TV mode ↗", project_gallery: "Selected website projects", project_nav_hint: "Navigate live demos", project_nav_idle: "Choose a project", project_nav_prev: "Previous project", project_nav_next: "Next project",
         lbl_chal: "Challenge:", lbl_sol: "Execution:", lbl_role: "Role:",
-        labs_kicker: "02 / Labs & Technical R&D", labs_title: "Experiments with <em>purpose.</em>", labs_sub: "Independent builds and visual exploration that strengthen the work behind the studio.",
+        labs_kicker: "02 / Labs & Technical R&D", labs_title: "Experiments with purpose.", labs_sub: "Independent builds and visual exploration that strengthen the work behind the studio.",
         console_link: "> console",
-        process_kicker: "03 / The working rhythm", process_title: "Clear steps. <em>Good work.</em>", step_audit: "Audit & Scope", step_audit_desc: "Understand the goal, audience, and practical constraints.", step_design: "Editorial Prototype", step_design_desc: "Set the page structure, visual direction, and key interactions.", step_build: "Lean Build", step_build_desc: "AI-assisted execution under direct human direction — every layout, interaction, and edge case reviewed and tested.", step_launch: "Launch & Handover", step_launch_desc: "Prepare the release and hand over the project clearly.",
+        process_kicker: "03 / The working rhythm", process_title: "Clear steps. Good work.", step_audit: "Audit & Scope", step_audit_desc: "Understand the goal, audience, and practical constraints.", step_design: "Editorial Prototype", step_design_desc: "Set the page structure, visual direction, and key interactions.", step_build: "Lean Build", step_build_desc: "AI-assisted execution under direct human direction — every layout, interaction, and edge case reviewed and tested.", step_launch: "Launch & Handover", step_launch_desc: "Prepare the release and hand over the project clearly.",
         sigint_alt: "SIGINT tactical terminal game screenshot", pkl_alt: "Rumah Nyai Studio promotional feed design created during internship",
         p2_title: "SIGINT — Tactical Terminal Game", p2_desc: "Grid-defense shooter fused with a simulated Linux VFS console. Lean, zero-bloat architecture built for smooth performance across devices.",
         btn_swap: "Switch View",
@@ -1494,25 +1542,27 @@
         btn_gh: "GitHub Profile ↗",
         p5_title: "Visual & Brand Media Systems", p5_desc: "Promotional flyers, UI wireframes, and multi-platform photo/video production crafted during DKV training and Creative Media internship at Rumah Nyai Studio.",
         btn_req_des: "Request Design Work →",
-        s_kicker: "04 / Engagement & Scope", s_title: "Configure Your <em>Custom Build.</em>",
+        s_kicker: "04 / Engagement & Scope", s_title: "Configure your custom build.",
         s_sub: "Select a base tier and toggle optional features to preview a transparent starting estimate instantly.",
         p_des_t: "Starter / Landing System", p_des_d: "A clear, custom single-page website for a campaign, service, or early-stage business.",
         p_lan_t: "Signature Interactive Build", rec_tag: "Recommended", p_lan_d: "A distinctive, multi-section web experience with custom interactions, responsive layouts, and a polished handover.",
         p_por_t: "Flagship Portal / Multi-Page & AI MVP", p_por_d: "Complex portals, multi-page products, and AI/API integrations scoped around your requirements.",
-        addons_lbl: "Optional Upgrades (Click to Toggle)", ad_motion: "Interactive Motion & Micro-UX", ad_bi: "Bilingual Switcher (EN / ID)", ad_ai: "AI / API Prototype Integration", ad_dom: "Custom Domain Setup Assist",
+        addons_lbl: "Optional Upgrades (Click to Toggle)", ad_bi_desc: "Translated copy is supplied by the client; translation can be scoped separately.", ad_dom_desc: "DNS and SSL setup, email authentication (SPF/DKIM/DMARC), Google Search Console, sitemap.xml, and full client ownership handover.", ad_motion: "Interactive Motion & Micro-UX", ad_bi: "Bilingual Switcher (EN / ID)", ad_ai: "AI / API Prototype Integration", ad_dom: "Launch, DNS & Handover",
         sum_kicker: "Live Scope Estimate", btn_send_wa: "Send Scope via WhatsApp ↗",
-        sum_note: "Scope and estimate are a starting point. Final scope depends on pages, integrations and delivery needs. Founding Client Rate — 2 portfolio slots open for qualifying projects.",
-        b_kicker: "05 / Background & Credentials", b_title: "Design roots, <em>engineering practice.</em>",
+        pricing_terms: "50% deposit to start \u00b7 2 revision rounds included \u00b7 excludes annual domain/hosting fees.",
+        sum_note: "Scope and estimate are a starting point. Final scope depends on pages, integrations and delivery needs.",
+        b_kicker: "05 / Background & Credentials", b_title: "Design roots, engineering practice.",
         b_sub: "A concise timeline of my education and experience.",
         exp_head: "Experience & Education",
         e1_date: "Late 2025 – Present", e1_title: "Informatics Engineering — Universitas Pamulang", e1_desc: "Focusing on lean, zero-bloat architecture built for smooth performance across devices, plus practical Cloud/AI prototyping.",
         e2_date: "Aug 2025 – Nov 2025 • Internship (PKL)", e2_title: "Creative Media — Rumah Nyai Studio", e2_desc: "Managed YouTube, Instagram, Facebook & TikTok content, executed photo/video shooting & editing, studio props, and front-desk reception.",
         e3_date: "Vocational High School (SMK)", e3_title: "Visual Communication Design (DKV)", e3_desc: "Built strong foundations in typography, visual hierarchy, color restraint, photography, and brand storytelling.",
         e4_title: "#JuaraVibeCoding", e4_desc: "Shipped rapid AI-assisted web prototypes utilizing Google AI Studio and Cloud Run workflows.",
-        c_kicker: "06 / Start a Conversation", c_title: "Let's build something <em>impossible to ignore.</em>",
+        c_kicker: "06 / Start a Conversation", c_title: "Have an outdated site\u2014or none yet? Send the link and I'll reply with concrete fixes.",
         c_desc: "Send your brief, rough references, or configured estimate directly via WhatsApp or Email. Fast response, clear milestones.", copy_lbl: "Copy"
       },
       id: {
+        quote_label: "Penawaran khusus", quote_anchor: "biasanya $1,800+", addons_est: "estimasi fitur tambahan", quote_timeline: "Linimasa dibahas saat penentuan ruang lingkup", lb_close: "ESC / Tutup", qr_title: "> local_dropzone.py", qr_mode: "Mode: LAN / Hotspot offline", qr_cloud: "Cloud: tidak diperlukan", cli_header: "rexdhiya@studio:~ (interaktif)", cli_label: "Perintah terminal", cli_placeholder: "Ketik help, stack, works, atau hire...", cli_ready: "Terminal interaktif REXDHIYA v5.0 - Siap.", cli_hint: "Klik perintah di atas atau ketik help lalu tekan Enter.", cli_cleared: "Terminal dibersihkan. Ketik help untuk melihat perintah.",
         nav_profile: "Ringkasan", nav_work: "Karya Pilihan", nav_labs: "Eksperimen", nav_calc: "Estimasi", nav_bg: "Latar", nav_contact: "Kontak", loop_label: "Alur studio",
         menu_open: "Menu", menu_close: "Tutup", menu_open_label: "Buka navigasi", menu_close_label: "Tutup navigasi",
         arrival_index: "Studio untuk layar, sistem, dan eksplorasi", arrival_title: "Dibuat untuk bekerja.<br>Dirancang untuk <em>bermain.</em>", arrival_copy: "Karya web independen dengan cara pikir sistem dan rasa ingin tahu seorang pemain. Antarmuka, produk digital, dan eksperimen bernuansa game.", arrival_enter: "Masuk ke studio", arrival_quick: "Pilih proyek", arrival_scroll: "Gulir untuk menjelajah",
@@ -1527,9 +1577,9 @@
         live_int: "Live Preview Interaktif (Bisa Scroll & Klik)", expand_lbl: "Perbesar ⤢",
         project_idle: "LIVE / SIAP DIBUKA", project_active: "LIVE / AKTIF", project_explore: "Jelajahi demo live", project_close: "Tutup preview live", project_details: "Catatan proyek", project_preview: "Preview live", project_desktop: "Desktop", project_mobile: "Mobile", project_open: "Buka demo penuh ↗", project_tv: "Buka mode TV ↗", project_gallery: "Proyek website pilihan", project_nav_hint: "Navigasi demo live", project_nav_idle: "Pilih proyek", project_nav_prev: "Proyek sebelumnya", project_nav_next: "Proyek berikutnya",
         lbl_chal: "Tantangan:", lbl_sol: "Eksekusi:", lbl_role: "Peran:",
-        labs_kicker: "02 / Eksperimen dan R&D Teknis", labs_title: "Eksplorasi yang <em>punya tujuan.</em>", labs_sub: "Proyek mandiri dan eksplorasi visual yang memperkuat proses kreatif studio.",
+        labs_kicker: "02 / Eksperimen dan R&D Teknis", labs_title: "Eksplorasi dengan tujuan.", labs_sub: "Proyek mandiri dan eksplorasi visual yang memperkuat proses kreatif studio.",
         console_link: "> konsol",
-        process_kicker: "03 / Alur kerja", process_title: "Langkah jelas. <em>Hasil matang.</em>", step_audit: "Audit & Ruang Lingkup", step_audit_desc: "Memahami tujuan, audiens, dan batasan proyek.", step_design: "Prototipe Editorial", step_design_desc: "Menetapkan struktur halaman, arah visual, dan interaksi inti.", step_build: "Pembangunan Ringan", step_build_desc: "Eksekusi dibantu AI dengan arahan penuh manusia — setiap layout, interaksi, dan detail diuji langsung.", step_launch: "Rilis & Serah Terima", step_launch_desc: "Menyiapkan rilis dan menyerahkan hasil dengan jelas.",
+        process_kicker: "03 / Alur kerja", process_title: "Langkah jelas. Hasil matang.", step_audit: "Audit & Ruang Lingkup", step_audit_desc: "Memahami tujuan, audiens, dan batasan proyek.", step_design: "Prototipe Editorial", step_design_desc: "Menetapkan struktur halaman, arah visual, dan interaksi inti.", step_build: "Pembangunan Ringan", step_build_desc: "Eksekusi dibantu AI dengan arahan penuh manusia — setiap layout, interaksi, dan detail diuji langsung.", step_launch: "Rilis & Serah Terima", step_launch_desc: "Menyiapkan rilis dan menyerahkan hasil dengan jelas.",
         sigint_alt: "Tangkapan layar game terminal taktis SIGINT", pkl_alt: "Desain feed promosi Rumah Nyai Studio yang dibuat saat magang",
         p2_title: "SIGINT — Game Terminal Taktis", p2_desc: "Game pertahanan grid dengan simulasi konsol Linux VFS. Arsitektur ringan tanpa bloat yang mulus di berbagai perangkat.",
         btn_swap: "Ganti Tampilan",
@@ -1537,31 +1587,37 @@
         btn_gh: "Profil GitHub ↗",
         p5_title: "Sistem Visual & Media Brand", p5_desc: "Desain flyer promosi, wireframe UI, serta produksi foto/video multi-platform dari latar belakang DKV dan magang Creative Media di Rumah Nyai Studio.",
         btn_req_des: "Tanya Jasa Desain →",
-        s_kicker: "04 / Ruang Lingkup & Estimasi", s_title: "Rancang <em>Solusi Web Anda.</em>",
+        s_kicker: "04 / Ruang Lingkup & Estimasi", s_title: "Rancang solusi web Anda.",
         s_sub: "Pilih paket dasar dan centang fitur tambahan untuk melihat estimasi awal secara transparan dan instan.",
         p_des_t: "Starter / Sistem Landing", p_des_d: "Website satu halaman custom yang jelas untuk kampanye, layanan, atau bisnis tahap awal.",
         p_lan_t: "Signature Interactive Build", rec_tag: "Direkomendasikan", p_lan_d: "Pengalaman web multi-bagian dengan interaksi custom, layout responsif, dan serah terima yang rapi.",
         p_por_t: "Portal Flagship / Multi-Halaman & MVP AI", p_por_d: "Portal kompleks, produk multi-halaman, dan integrasi AI/API yang dirancang sesuai kebutuhan.",
-        addons_lbl: "Fitur Tambahan (Klik untuk Pilih)", ad_motion: "Animasi Interaktif & Micro-UX", ad_bi: "Tombol Bilingual (EN / ID)", ad_ai: "Integrasi Prototipe AI / API", ad_dom: "Bantuan Setup Domain Kustom",
+        addons_lbl: "Fitur Tambahan (Klik untuk Pilih)", ad_bi_desc: "Teks terjemahan disediakan klien; jasa penulisan atau penerjemahan dapat dihitung terpisah.", ad_dom_desc: "Setup DNS dan SSL, autentikasi email (SPF/DKIM/DMARC), Google Search Console, sitemap.xml, dan serah terima kepemilikan penuh kepada klien.", ad_motion: "Animasi Interaktif & Micro-UX", ad_bi: "Pengalih Bahasa (EN / ID)", ad_ai: "Integrasi Prototipe AI / API", ad_dom: "Peluncuran, DNS & Serah Terima",
         sum_kicker: "Estimasi Langsung", btn_send_wa: "Kirim Rincian ke WhatsApp ↗",
-        sum_note: "Ruang lingkup dan estimasi ini menjadi titik awal. Detail akhir menyesuaikan halaman, integrasi, dan kebutuhan serah terima. Founding Client Rate — tersedia 2 slot portofolio untuk proyek yang sesuai.",
-        b_kicker: "05 / Latar & Kredensial", b_title: "Akar desain, <em>praktik engineering.</em>",
+        pricing_terms: "DP 50% untuk mulai \u00b7 termasuk 2 putaran revisi \u00b7 di luar biaya domain/hosting tahunan.",
+        sum_note: "Ruang lingkup dan estimasi ini menjadi titik awal. Detail akhir menyesuaikan halaman, integrasi, dan kebutuhan serah terima.",
+        b_kicker: "05 / Latar & Kredensial", b_title: "Akar desain, praktik engineering.",
         b_sub: "Ringkasan pendidikan dan pengalaman saya.",
         exp_head: "Pengalaman & Pendidikan",
         e1_date: "Akhir 2025 – Sekarang", e1_title: "S1 Teknik Informatika — Universitas Pamulang", e1_desc: "Mendalami arsitektur ringan tanpa bloat yang mulus di berbagai perangkat, serta eksplorasi praktis Cloud & AI.",
         e2_date: "Agu 2025 – Nov 2025 • Praktik Kerja Lapangan", e2_title: "Creative Media — Rumah Nyai Studio", e2_desc: "Mengelola konten YouTube, Instagram, Facebook & TikTok, produksi serta editing foto/video, penataan properti studio, hingga resepsionis.",
         e3_date: "Sekolah Menengah Kejuruan (SMK)", e3_title: "Desain Komunikasi Visual (DKV)", e3_desc: "Membangun fondasi kuat dalam tipografi, hierarki visual, disiplin warna, fotografi, dan penyampaian visual brand.",
         e4_title: "#JuaraVibeCoding", e4_desc: "Membangun dan men-deploy prototipe web berbasis AI secara cepat dengan Google AI Studio dan Cloud Run.",
-        c_kicker: "06 / Mulai Diskusi", c_title: "Mari bangun web yang <em>mustahil diabaikan.</em>",
+        c_kicker: "06 / Mulai Diskusi", c_title: "Punya website lama yang sepi order atau belum punya sama sekali? Kirim linknya, saya kasih saran konkret.",
         c_desc: "Kirimkan brief, referensi kasar, atau hasil kalkulator paket Anda lewat WhatsApp maupun Email. Respon cepat dan alur transparan.", copy_lbl: "Salin"
       }
     };
 
-    let curLang = localStorage.getItem('rexdhiya_v5_lang') || 'en';
+    const requestedLang = new URLSearchParams(window.location.search).get('lang')?.trim().toLowerCase();
+    const storedLang = localStorage.getItem('rexdhiya_v5_lang');
+    let curLang = ['en', 'id'].includes(requestedLang) ? requestedLang : (['en', 'id'].includes(storedLang) ? storedLang : 'en');
     buildProjectGallery();
     function applyLang(lang) {
       curLang = lang;
       localStorage.setItem('rexdhiya_v5_lang', lang);
+      const params = new URLSearchParams(window.location.search);
+      params.set('lang', lang);
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params.toString()}${window.location.hash}`);
       document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
         const active = b.dataset.lang === lang;
@@ -1571,6 +1627,7 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[lang][k]) el.textContent = dict[lang][k]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if (dict[lang][k]) el.innerHTML = dict[lang][k]; });
       document.querySelectorAll('[data-i18n-alt]').forEach(el => { const k = el.getAttribute('data-i18n-alt'); if (dict[lang][k]) el.alt = dict[lang][k]; });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[lang][k]) el.placeholder = dict[lang][k]; });
       setMobileMenu(navLinks.classList.contains('open'));
       worldPickerClose.setAttribute('aria-label', dict[lang].picker_close);
       worldPickerBackdrop.setAttribute('aria-label', dict[lang].picker_close);
